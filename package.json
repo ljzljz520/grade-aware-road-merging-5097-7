@@ -5,8 +5,10 @@
   "type": "module",
   "description": "道路并线交互制图：双线桥接匝道样例、几何/拓扑裁决、出口保留标记与回归用例",
   "scripts": {
-    "test": "node scripts/build-project.mjs && node --test test/*.test.js",
+    "test": "node scripts/build-project.mjs && node scripts/build-transfer-artifacts.mjs && node scripts/transfer-handoff.mjs && node --test test/*.test.js",
     "build:project": "node scripts/build-project.mjs",
+    "transfer:artifacts": "node scripts/build-transfer-artifacts.mjs",
+    "transfer:handoff": "node scripts/transfer-handoff.mjs",
     "walkthrough": "node scripts/walkthrough.mjs",
     "smoke:dom": "node scripts/dom-smoke.mjs",
     "serve": "node scripts/serve.mjs"

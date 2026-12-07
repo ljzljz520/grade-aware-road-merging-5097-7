@@ -7,11 +7,26 @@ import { adjudicateProject, mergeClosePairs, pickRoadsAt } from '../src/core/mer
 import { addAltRamp } from '../src/core/sample.js';
 import { verifyPassengerNetwork, verifyMaintenanceSelection } from '../src/core/verify.js';
 import { bboxOf } from '../src/core/geometry.js';
+import {
+  parseTransferReference, planTransfers, reconcileSheetJoins,
+  transposeFeatureCoordinate, repairSheetJoins,
+} from '../src/core/transfer.js';
+import { executeTransferHandoff } from '../src/core/transfer-handoff.js';
 import { CartographyRenderer, BOOKMARKS, cameraForBBox } from './render.js';
 
 const $ = (sel) => document.querySelector(sel);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const MODE_LABEL = { cartography: '制图画布 · 合成', bus: '公交换乘图', maintenance: '道路养护图' };
+const MODE_LABEL = {
+  cartography: '制图画布 · 合成',
+  bus: '公交换乘图',
+  transfer: '联票公交换乘寻路',
+  maintenance: '道路养护图',
+};
+
+const TRANSFER_URLS = {
+  name: '../projects/transfers/inputs/station-name-same.input.json',
+  gate: '../projects/transfers/inputs/gate-connected.input.json',
+};
 
 const state = {
   project: null,
@@ -23,6 +38,21 @@ const state = {
   hoverRoadId: null,
   decisionReport: null,
   walkRunning: false,
+  transfer: {
+    nameDoc: null,
+    gateDoc: null,
+    doc: null,
+    kind: null,
+    namePlan: null,
+    gatePlan: null,
+    plan: null,
+    sheetReport: null,
+    sheetDemo: null,
+    focusTicketId: null,
+    handoff: null,
+    hoverPick: null,
+    loading: false,
+  },
 };
 
 const store = createSelectionStore(window.localStorage);
@@ -39,6 +69,7 @@ function init() {
   bindControls();
   bindCanvas();
   renderAll();
+  renderTransferBody();
   bootRestoreSelection();
 
   const ro = new ResizeObserver(() => renderer.resize());
@@ -352,9 +383,15 @@ function bindCanvas() {
       state.view.cy += dy / (state.view.k * Math.cos(a || 1e-6));
       last = { x: e.clientX, y: e.clientY };
     } else {
-      const hits = renderer.pickScreen(sx, sy, state);
-      state.hoverRoadId = hits[0]?.roadId || null;
-      canvas.classList.toggle('pick', hits.length > 0);
+      if (state.mode === 'transfer') {
+        const thits = renderer.pickTransfer(sx, sy, state);
+        state.transfer.hoverPick = thits[0]?.id || null;
+        canvas.classList.toggle('pick', thits.length > 0);
+      } else {
+        const hits = renderer.pickScreen(sx, sy, state);
+        state.hoverRoadId = hits[0]?.roadId || null;
+        canvas.classList.toggle('pick', hits.length > 0);
+      }
     }
   });
 
@@ -395,6 +432,10 @@ function zoomAt(sx, sy, factor) {
 }
 
 function handleCanvasClick(sx, sy) {
+  if (state.mode === 'transfer') {
+    handleTransferCanvasClick(sx, sy);
+    return;
+  }
   const hits = renderer.pickScreen(sx, sy, state);
   if (hits.length === 0) { state.selectedRoadId = null; state.selectedMarkerId = null; renderSelection(); return; }
   const point = renderer.screenToGround(sx, sy);
@@ -461,12 +502,25 @@ function bindControls() {
   $('#btn-load-project').addEventListener('click', loadProjectFromBundleOrPicker);
   $('#project-file-input').addEventListener('change', onProjectFileChosen);
   $('#btn-walkthrough').addEventListener('click', runWalkthrough);
+  $('#btn-transfer-name').addEventListener('click', () => loadTransferRef('name'));
+  $('#btn-transfer-gate').addEventListener('click', () => loadTransferRef('gate'));
+  $('#btn-transfer-handoff').addEventListener('click', runTransferHandoffUi);
+  $('#btn-sheet-check').addEventListener('click', runSheetCheckUi);
+  $('#btn-transfer-file').addEventListener('click', () => $('#transfer-file-input').click());
+  $('#transfer-file-input').addEventListener('change', onTransferFileChosen);
 }
 
 function setMode(mode) {
   state.mode = mode;
   document.querySelectorAll('.mode-tabs button').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
   $('#status-mode').textContent = MODE_LABEL[mode];
+  const hint = $('#canvas-hint');
+  if (mode === 'transfer') {
+    hint.textContent = '滚轮缩放 · 拖拽平移 · 点击闸口/同名站查看侧别与兑现能力';
+    if (!state.transfer.doc) toast('联票换乘：先载入「站名相同」参照 A，再替换为「闸口真连通」B');
+  } else {
+    hint.textContent = '滚轮缩放 · 拖拽平移 · 点击重叠线段选择道路';
+  }
   renderSelection();
   if (mode === 'bus') toast('公交换乘图：公交线、步行网络与跨层楼梯（乘客真走得通的连接）');
   if (mode === 'maintenance') toast('道路养护图：重叠投影上可单独选到每座桥面/匝道资产');
@@ -830,6 +884,343 @@ async function runWalkthrough() {
   $('#btn-walkthrough').disabled = false;
   gotoBookmark('bridgehead-split');
   toast(`走查完成：${passed}/${WALK_STEPS.length} 拍通过`, passed === WALK_STEPS.length ? 'ok' : 'err');
+}
+
+/* ---------------- 联票公交换乘寻路（道路并线新用途） ---------------- */
+
+function escHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[c]));
+}
+
+async function fetchTransferDoc(kind) {
+  const url = new URL(TRANSFER_URLS[kind], window.location.href).href;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status} @ ${url}`);
+  return parseTransferReference(await res.text());
+}
+
+const TRANSFER_ARTIFACTS = {
+  paper: '../projects/transfers/paper/name-same-paper-sheet.svg',
+  evidenceMd: '../projects/transfers/evidence/gate-connected.evidence.md',
+  evidenceJson: '../projects/transfers/evidence/gate-connected.evidence.json',
+  ticket: '../projects/transfers/tickets/redeemable-transfer-ticket.json',
+  handoff: '../projects/transfers/handoff/handoff-replay.json',
+  manifest: '../projects/transfers/MANIFEST.json',
+};
+
+function transferArtifactUrl(key) {
+  return new URL(TRANSFER_ARTIFACTS[key], window.location.href).href;
+}
+
+function transferArtifactLinks(keys) {
+  const labels = {
+    paper: '纸图样张 SVG（站名相同 A）',
+    evidenceMd: '闸口真连通依据 Markdown',
+    evidenceJson: '依据 JSON（sha256）',
+    ticket: '可兑现换乘券 JSON',
+    handoff: '交接重放记录 JSON',
+    manifest: '产物清单 MANIFEST',
+  };
+  return `<div class="transfer-artifact-links">${keys.map((k) =>
+    `<a href="${escHtml(transferArtifactUrl(k))}" target="_blank" rel="noopener">${escHtml(labels[k])} ↗</a>`).join('')}</div>`;
+}
+
+function fitTransferCamera(doc) {
+  const pts = [];
+  for (const s of doc.stations || []) pts.push([s.x, s.y]);
+  for (const g of doc.gates || []) pts.push([g.x, g.y]);
+  for (const n of doc.walkNodes || []) pts.push([n.x, n.y]);
+  if (!pts.length) return;
+  const xs = pts.map((p) => p[0]);
+  const ys = pts.map((p) => p[1]);
+  const box = {
+    minX: Math.min(...xs) - 70, maxX: Math.max(...xs) + 70,
+    minY: Math.min(...ys) - 70, maxY: Math.max(...ys) + 70,
+  };
+  cameraAnim = null;
+  Object.assign(state.view, cameraForBBox(renderer.w, renderer.h, box, 0.92), { tilt: state.view.tilt || 0 });
+}
+
+function activateTransferDoc(doc) {
+  const plan = planTransfers(doc);
+  const report = reconcileSheetJoins(doc);
+  state.transfer.doc = doc;
+  state.transfer.kind = doc.kind || 'custom';
+  state.transfer.plan = plan;
+  state.transfer.sheetReport = report;
+  state.transfer.sheetDemo = null;
+  state.transfer.focusTicketId = plan.tickets[0]?.id || null;
+  if (doc.kind === 'station-name-reference') state.transfer.nameDoc = doc;
+  if (doc.kind === 'gate-topology-reference') state.transfer.gateDoc = doc;
+  setMode('transfer');
+  fitTransferCamera(doc);
+  renderTransferBody();
+  return plan;
+}
+
+async function loadTransferRef(kind) {
+  if (state.transfer.loading) return;
+  state.transfer.loading = true;
+  const btn = $(kind === 'name' ? '#btn-transfer-name' : '#btn-transfer-gate');
+  btn.disabled = true;
+  try {
+    const doc = await fetchTransferDoc(kind);
+    const plan = activateTransferDoc(doc);
+    if (kind === 'name') state.transfer.namePlan = plan;
+    else state.transfer.gatePlan = plan;
+    if (kind === 'name') {
+      toast(`「站名相同」A 已载入：${plan.retrieval.nameGroupCount} 同名组把 ${plan.retrieval.allStationPairs} 对缩到 ${plan.retrieval.nameMatchedPairs}；${plan.retrieval.evaluatedCandidates} 候选、0 张可兑现券`);
+    } else {
+      const t = plan.tickets[0];
+      toast(t
+        ? `参照已替换为「闸口真连通」B：查到可兑现换乘券 ${t.couponNo}，兑现闸口 ${t.redeem.gateId}（${t.walkPath.lengthM}m 真连通链）`
+        : '「闸口真连通」B 已载入，但仍无全门通过的券', t ? 'ok' : 'err');
+    }
+  } catch (err) {
+    toast('参照载入失败：' + (err.message || err) + '；可改用「载入本地参照 JSON」', 'err');
+  } finally {
+    state.transfer.loading = false;
+    btn.disabled = false;
+  }
+}
+
+async function onTransferFileChosen(e) {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    const doc = parseTransferReference(await file.text());
+    const plan = activateTransferDoc(doc);
+    toast(`已载入本地参照 ${file.name}：${plan.tickets.length} 张可兑现券 / ${plan.evaluations.length} 条候选裁决`, plan.tickets.length ? 'ok' : '');
+  } catch (err) {
+    toast('换乘参照解析失败：' + err.message, 'err');
+  }
+  e.target.value = '';
+}
+
+function renderTransferBody() {
+  const body = $('#transfer-body');
+  const badge = $('#transfer-badge');
+  const t = state.transfer;
+  const doc = t.doc;
+  if (!doc || !t.plan) {
+    badge.textContent = '未载入参照';
+    badge.classList.remove('live');
+    body.innerHTML = `<p class="muted">联票换乘寻路尚未载入参照。推荐顺序：</p>
+      <ol class="transfer-guide">
+        <li>点左侧 <b>① 载入「站名相同」参照 A</b>，看按站名并点如何省检索、旧配对为何是走不到的换乘；</li>
+        <li>点 <b>② 替换参照「闸口真连通」B</b>，从源件核对过的闸口/步行链重新裁决；</li>
+        <li>点 <b>▶ 从画布重放交接</b>，查到 <b>LQ-CBQ-B12-BT1 @ G-CBQ-G-N</b> 即完成；</li>
+        <li>点 <b>校对跨图幅接边</b> 体验调坐标→重开→检出偏差→回接修复。</li>
+      </ol>`;
+    return;
+  }
+
+  badge.textContent = doc.kind === 'gate-topology-reference' ? '闸口真连通 B'
+    : doc.kind === 'station-name-reference' ? '站名相同 A' : '本地参照';
+  badge.classList.add('live');
+  const plan = t.plan;
+  const r = plan.retrieval;
+  const sheet = t.sheetReport || reconcileSheetJoins(doc);
+  const cbqDead = plan.evaluations.find((e) => e.productId === 'JT-CBQ-B12-BT1' && e.outcome === 'NAME_SAME_DEAD_TRANSFER');
+  const sheetDemo = t.sheetDemo;
+
+  const ticketCards = plan.tickets.map((tk) => `
+    <div class="ticket-coupon ${t.focusTicketId === tk.id ? 'active' : ''}"
+         data-focus-ticket="${escHtml(tk.id)}" data-coupon="${escHtml(tk.couponNo)}" role="button" tabindex="0">
+      <div class="tc-head">
+        <span class="tc-no">${escHtml(tk.couponNo)}</span>
+        <span class="tc-redeem">兑现闸口 ${escHtml(tk.redeem.gateId)}</span>
+      </div>
+      <div class="tc-product">${escHtml(tk.productName)}</div>
+      <div class="tc-route">
+        到达 ${escHtml(tk.arrival.gateId)}（${escHtml(tk.arrival.side)}/${escHtml(tk.arrival.direction)}）
+        → 兑现 <b>${escHtml(tk.redeem.gateId)}</b>（${escHtml(tk.redeem.side)}/${escHtml(tk.redeem.direction)}）
+      </div>
+      <div class="tc-path">${tk.walkPath.nodeIds.map(escHtml).join(' → ')}<br/>边链 ${tk.walkPath.edgeIds.map(escHtml).join('、')} · 约 ${tk.walkPath.lengthM}m</div>
+      <div class="gate-chips">${tk.adjudication.map((g) =>
+        `<span class="gate ${g.pass ? '' : 'bad'}" title="${escHtml(g.detail)}">${escHtml(g.code)}${g.pass ? '✓' : '✗'}</span>`).join('')}</div>
+      <div class="tc-foot">券 id ${escHtml(tk.id)} ｜ 有效期 ${tk.validMinutes} 分钟 ｜ 点击卡片在画布聚焦券链</div>
+    </div>`).join('');
+
+  const verdictCards = plan.evaluations.map((e) => `
+    <div class="decision-item ${e.outcome === 'REDEEMABLE_TRANSFER' ? 'merges' : e.outcome === 'NAME_SAME_DEAD_TRANSFER' ? 'separate' : ''}">
+      <h5>${escHtml(e.productId)} · ${escHtml(e.candidate.arrivalGateId || '按名候选')} → ${escHtml(e.candidate.redeemGateId || '—')}
+        <span class="outcome-tag ${e.outcome}">${escHtml(e.outcome)}</span>
+      </h5>
+      <p>${escHtml(e.verdict)}</p>
+      <div class="gate-chips">${e.gates.map((g) =>
+        `<span class="gate ${g.pass ? '' : 'bad'}" title="${escHtml(g.detail)}">${escHtml(g.code)}${g.pass ? '✓' : '✗'}</span>`).join('')}</div>
+    </div>`).join('');
+
+  body.innerHTML = `
+    <div class="transfer-source">
+      <div class="ts-title">${escHtml(doc.title)}</div>
+      <div class="ts-meta">${escHtml(doc.id)} ｜ ${escHtml(doc.kind)} ｜ ${escHtml(doc.version || '')}</div>
+      <ul class="ts-sources">
+        ${(doc.sources || []).map((s) => `<li><b>${escHtml(s.id)}</b> ${escHtml(s.label || '')} <code>${escHtml(s.path || '')}</code></li>`).join('')}
+      </ul>
+      ${doc.survey ? `<div class="ts-survey">调查 ${escHtml(doc.survey.surveyedAt || '')}：${escHtml(doc.survey.conclusion || '')}</div>` : ''}
+      ${transferArtifactLinks(['paper', 'evidenceMd', 'evidenceJson', 'ticket', 'handoff', 'manifest'])}
+    </div>
+
+    <div class="transfer-stats">
+      <div class="ts-stat"><b>${r.stationCount}</b><span>站点实例</span></div>
+      <div class="ts-stat"><b>${r.nameGroupCount}</b><span>同名并点组</span></div>
+      <div class="ts-stat"><b>${r.allStationPairs}→${r.nameMatchedPairs}</b><span>站点对</span></div>
+      <div class="ts-stat"><b>${r.stationPairSavingsPct}%</b><span>检索量下降</span></div>
+      <div class="ts-stat"><b>${r.evaluatedCandidates}</b><span>有限候选</span></div>
+      <div class="ts-stat"><b>${r.gateCount}</b><span>闸口要素</span></div>
+    </div>
+
+    <div class="transfer-sheet">
+      <div class="chain-title">跨图幅接边校对（容差 ${sheet.joins[0]?.toleranceM ?? 1.0}m）</div>
+      ${sheet.joins.map((j) => `
+        <div class="sheet-join ${j.ok ? 'ok' : 'bad'}">
+          <span class="sj-dot">${j.ok ? '✓' : '✗'}</span>
+          <div>
+            <b>${escHtml(j.id)}</b> ${escHtml(j.name)}
+            <div class="muted">A=${escHtml(j.a.featureId || '内联')}(${j.a.x},${j.a.y}) B=${escHtml(j.b.featureId || '内联')}(${j.b.x},${j.b.y})
+              ｜平面 Δ=${j.deltaM}m ｜Δz=${j.zDeltaM}m${j.ok ? '' : ' ｜超出容差，需回接'}</div>
+          </div>
+        </div>`).join('')}
+      ${sheetDemo && !sheetDemo.repaired ? '<button type="button" class="btn success" id="btn-sheet-repair" style="width:100%;margin-top:6px">按 canonical 基准重新对齐并修复接边</button>' : ''}
+    </div>
+
+    ${plan.tickets.length === 0 ? `
+      <div class="transfer-dead">
+        <div class="td-title">✗ 本参照签出 0 张可兑现换乘券（${plan.blocked.length} 条候选均被裁决门阻断）</div>
+        ${cbqDead ? `<p>${escHtml(cbqDead.verdict)}</p>
+          <div class="muted">旧配对依据：${escHtml(cbqDead.candidate.note || nameDocLegacyBasis(doc, cbqDead))}</div>` : ''}
+        <p class="muted">纸图样张（留给验收人）：<a href="${escHtml(transferArtifactUrl('paper'))}" target="_blank" rel="noopener"><code>projects/transfers/paper/name-same-paper-sheet.svg</code> ↗</a></p>
+      </div>` : `
+      <div class="chain-title">可以兑现的换乘券（点击卡片在画布聚焦）</div>
+      ${ticketCards}`}
+
+    <div class="transfer-candidates">
+      <div class="chain-title">有限候选 → 多门裁决矩阵（按来源只重算闸口范围）</div>
+      ${verdictCards}
+    </div>`;
+
+  body.querySelectorAll('[data-focus-ticket]').forEach((card) => {
+    const focus = () => {
+      t.focusTicketId = card.dataset.focusTicket;
+      renderTransferBody();
+      gotoBookmark('transfer-cbq');
+      toast(`画布聚焦券链 ${card.dataset.coupon}：绿色流动链为可步行路径，绿色脉冲为兑现闸口`);
+    };
+    card.addEventListener('click', focus);
+    card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); focus(); } });
+  });
+  const repairBtn = $('#btn-sheet-repair');
+  if (repairBtn) repairBtn.addEventListener('click', runSheetRepairUi);
+}
+
+function nameDocLegacyBasis(doc, ev) {
+  const product = (doc.ticketProducts || []).find((p) => p.id === ev.productId);
+  return product?.legacyPair?.basis || '旧打印程序按同名站最近在册闸口配对，未校验入口方向与真实步行连通';
+}
+
+function renderTransferHandoffSteps(result) {
+  const body = $('#transfer-handoff-body');
+  body.innerHTML = result.steps.map((s, i) => `
+    <div class="walk-step ${s.ok ? 'pass' : 'fail'}" data-hstep="${escHtml(s.id)}">
+      <span class="ico">${s.ok ? '✓' : '✗'}</span>
+      <div><b>${i + 1}. ${escHtml(s.title)}</b><span class="detail">${escHtml(s.detail)}</span></div>
+    </div>`).join('') + (result.ticket ? `
+      <div class="handoff-ticket">
+        <div class="ht-title">【交接完成 · 可以兑现的换乘券】</div>
+        <div><b>${escHtml(result.ticket.couponNo)}</b>（${escHtml(result.ticket.id)}）</div>
+        <div>${escHtml(result.ticket.arrival.gateId)} → <b>${escHtml(result.ticket.redeem.gateId)}</b> ｜ ${result.ticket.walkPath.lengthM}m ｜ ${escHtml(result.ticket.walkPath.nodeIds.join(' → '))}</div>
+        <div class="muted">依据留档：<a href="${escHtml(transferArtifactUrl('evidenceMd'))}" target="_blank" rel="noopener">gate-connected.evidence.md</a> / <a href="${escHtml(transferArtifactUrl('evidenceJson'))}" target="_blank" rel="noopener">.json</a>（EV-GATE-CONNECTED-20261207，含 sha256）｜ <a href="${escHtml(transferArtifactUrl('handoff'))}" target="_blank" rel="noopener">交接重放记录 ↗</a></div>
+      </div>` : '');
+}
+
+async function runTransferHandoffUi() {
+  const body = $('#transfer-handoff-body');
+  body.innerHTML = '<div class="walk-step pending"><span class="ico">…</span><div>交接重放执行中（与 scripts/transfer-handoff.mjs 同一编排）…</div></div>';
+  try {
+    let nameDoc = state.transfer.nameDoc;
+    let gateDoc = state.transfer.gateDoc;
+    if (!nameDoc) nameDoc = await fetchTransferDoc('name');
+    if (!gateDoc) gateDoc = await fetchTransferDoc('gate');
+    const result = executeTransferHandoff({ nameDoc, gateDoc, sourceProject: state.project });
+    state.transfer.handoff = result;
+    state.transfer.nameDoc = nameDoc;
+    state.transfer.gateDoc = gateDoc;
+    state.transfer.namePlan = result.fullNamePlan;
+    state.transfer.gatePlan = result.fullGatePlan;
+    state.transfer.doc = gateDoc;
+    state.transfer.kind = gateDoc.kind;
+    state.transfer.plan = result.fullGatePlan;
+    state.transfer.sheetReport = result.sheet.cleanReport;
+    state.transfer.sheetDemo = null;
+    state.transfer.focusTicketId = result.ticket?.id || null;
+    setMode('transfer');
+    renderTransferBody();
+    renderTransferHandoffSteps(result);
+    gotoBookmark('transfer-cbq');
+    if (result.ok) {
+      toast(`交接完成：查到可以兑现的换乘券 ${result.ticket.couponNo} @ ${result.ticket.redeem.gateId}，接边复校/修复通过`, 'ok');
+    } else {
+      const failed = result.steps.filter((s) => !s.ok).map((s) => s.id).join('、');
+      toast(`交接未完成，失败节拍：${failed}`, 'err');
+    }
+  } catch (err) {
+    body.innerHTML = `<div class="walk-step fail"><span class="ico">✗</span><div>交接重放异常：${escHtml(err.message || err)}</div></div>`;
+    toast('交接重放异常：' + (err.message || err), 'err');
+  }
+}
+
+async function runSheetCheckUi() {
+  if (!state.transfer.doc) {
+    await loadTransferRef('gate');
+  }
+  const doc = state.transfer.doc;
+  const clean = reconcileSheetJoins(doc);
+  const clone = JSON.parse(JSON.stringify(doc));
+  const mutation = transposeFeatureCoordinate(clone, 'SF-BN-E');
+  const reopened = parseTransferReference(JSON.stringify(clone)); // 模拟保存 → 重开画布
+  const after = reconcileSheetJoins(reopened);
+  state.transfer.sheetDemo = { clean, mutation, after, reopened, repaired: null };
+  state.transfer.sheetReport = after; // 画布立即按检出结果染红接边
+  renderTransferBody();
+  const bad = after.joins.filter((j) => !j.ok);
+  toast(bad.length
+    ? `重开后重新校对接边：${mutation.featureId} 坐标 x/y 互换 ${JSON.stringify(mutation.before)}→${JSON.stringify(mutation.after)}；检出 ${bad.map((j) => `${j.id} Δ=${j.deltaM}m`).join('；')}`
+    : '接边校对全部一致', bad.length ? 'err' : 'ok');
+}
+
+function runSheetRepairUi() {
+  const demo = state.transfer.sheetDemo;
+  if (!demo?.reopened) return;
+  const repair = repairSheetJoins(demo.reopened);
+  demo.repaired = repair.report;
+  state.transfer.sheetReport = repair.report;
+  renderTransferBody();
+  const okCount = repair.report.joins.filter((j) => j.ok).length;
+  toast(`制图编辑按接边基准 canonical 回接修复：${okCount}/${repair.report.joins.length} 幅跨图幅接边重新一致`, 'ok');
+}
+
+function handleTransferCanvasClick(sx, sy) {
+  const hits = renderer.pickTransfer(sx, sy, state);
+  if (!hits.length) return;
+  const h = hits[0];
+  const doc = state.transfer.doc;
+  if (h.kind === 'gate') {
+    const g = doc.gates.find((x) => x.id === h.id);
+    if (!g) return;
+    const tk = state.transfer.plan?.tickets?.find((t) => t.redeem.gateId === g.id || t.arrival.gateId === g.id);
+    toast(`闸口 ${g.id}《${g.name || ''}》｜${g.side || '?'}侧 / 方向 ${g.direction || '?'} / z=${g.z ?? 0}｜联票核销=${g.ticketRedeem === true ? '是' : '否'}｜运营=${g.operational === false ? '关闭' : '运营'}${tk ? `｜属于券 ${tk.couponNo} 链（${tk.redeem.gateId === g.id ? '兑现闸口' : '到达闸口'}）` : ''}`);
+  } else if (h.kind === 'station') {
+    const s = doc.stations.find((x) => x.id === h.id);
+    if (!s) return;
+    toast(`同名站 ${s.name} ${s.id}｜${s.layer === 'elevated' ? '高架' : '地面'} z=${s.z ?? 0}｜线路 ${(s.routeIds || []).join('/')}｜来源 ${s.sourceRef || '台账'}`);
+  } else {
+    const n = doc.walkNodes.find((x) => x.id === h.id);
+    if (n) toast(`步行锚点 ${n.id}《${n.name || '步行节点'}》(${n.x},${n.y},z=${n.z ?? 0})${n.sourceRef ? `｜来源 ${n.sourceRef}` : ''}`);
+  }
 }
 
 init();

@@ -183,3 +183,79 @@ body {
   :root { --toolbar-w: 200px; --panel-w: 300px; }
   .brand { min-width: 200px; }
 }
+
+/* ---------- 联票换乘寻路 ---------- */
+.subhead { margin: 14px 0 6px; font-size: 11px; letter-spacing: 1.5px; color: var(--muted); text-transform: uppercase; }
+.transfer-guide { margin: 0; padding-left: 18px; color: #44506a; font-size: 12px; line-height: 1.7; }
+.panel-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px;
+  background: #eef2f9; border: 1px solid #dde4f0; border-radius: 4px; padding: 0 4px; color: #0f3d7a;
+  word-break: break-all;
+}
+.transfer-source { background: #f6f8fc; border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; margin-bottom: 9px; }
+.ts-title { font-size: 12.5px; font-weight: 700; color: #16233d; line-height: 1.4; }
+.ts-meta { font-size: 10.5px; color: var(--muted); font-family: ui-monospace, monospace; margin: 3px 0 6px; }
+.ts-sources { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+.ts-sources li { font-size: 11px; color: #44506a; line-height: 1.45; }
+.ts-sources li b { color: #0f3d7a; margin-right: 4px; }
+.ts-survey { margin-top: 7px; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 11px; color: #146c4c; line-height: 1.5; }
+
+.transfer-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 9px; }
+.ts-stat { background: #f8fafd; border: 1px solid var(--line); border-radius: 8px; padding: 6px 4px; text-align: center; }
+.ts-stat b { display: block; font-size: 15px; color: var(--primary-d); font-family: ui-monospace, monospace; }
+.ts-stat span { font-size: 10.5px; color: var(--muted); }
+
+.transfer-sheet { border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; margin-bottom: 10px; background: #fbfcfe; }
+.sheet-join { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; font-size: 11.5px; line-height: 1.45; }
+.sj-dot { flex: 0 0 18px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 11px; margin-top: 1px; }
+.sheet-join.ok .sj-dot { background: var(--success); }
+.sheet-join.bad .sj-dot { background: var(--danger); }
+.sheet-join.bad { background: #fdf1f2; border-radius: 6px; padding-left: 6px; padding-right: 6px; }
+.sheet-join .muted { font-size: 10.5px; }
+
+.transfer-dead {
+  border: 1px solid #eeb4bd; background: #fdf1f2; border-radius: 9px; padding: 9px 11px; margin-bottom: 10px;
+}
+.td-title { color: #9b1c2e; font-weight: 700; font-size: 12.5px; margin-bottom: 4px; }
+.transfer-dead p { margin: 4px 0; font-size: 11.5px; color: #6d2430; line-height: 1.55; }
+
+.ticket-coupon {
+  position: relative; border: 2px solid var(--success); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
+  background: linear-gradient(180deg, #f2fbf6, #e7f6ee); cursor: pointer; transition: box-shadow .15s, transform .05s;
+  box-shadow: 0 2px 6px rgba(20,108,76,.12);
+}
+.ticket-coupon:hover { box-shadow: 0 6px 18px rgba(20,108,76,.22); }
+.ticket-coupon.active { outline: 3px solid rgba(31,157,107,.35); transform: translateY(-1px); }
+.ticket-coupon::before {
+  content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 6px;
+  background: repeating-linear-gradient(180deg, var(--success) 0 6px, #fff 6px 12px);
+  border-radius: 0 4px 4px 0;
+}
+.tc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tc-no { font-family: ui-monospace, monospace; font-weight: 800; font-size: 16px; color: #0f5132; letter-spacing: .5px; }
+.tc-redeem { background: var(--success); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 20px; white-space: nowrap; }
+.tc-product { font-size: 12.5px; font-weight: 700; color: #16233d; margin: 5px 0 3px; }
+.tc-route { font-size: 11.5px; color: #33415c; line-height: 1.5; }
+.tc-path { font-size: 11px; color: #146c4c; line-height: 1.55; margin: 4px 0; font-family: ui-monospace, monospace; word-break: break-all; }
+.tc-foot { margin-top: 6px; font-size: 10.5px; color: var(--muted); }
+
+.outcome-tag { display: inline-block; font-size: 9.5px; font-weight: 700; padding: 1px 7px; border-radius: 10px; margin-left: 6px; vertical-align: middle; }
+.outcome-tag.REDEEMABLE_TRANSFER { background: #e7f6ee; color: #146c4c; }
+.outcome-tag.NAME_SAME_DEAD_TRANSFER { background: #fde8ea; color: #9b1c2e; }
+.outcome-tag.NAME_MISMATCH { background: #eef2f9; color: #475569; }
+
+.handoff-ticket {
+  margin-top: 8px; border: 2px dashed var(--success); border-radius: 10px; padding: 9px 11px;
+  background: #f2fbf6; font-size: 12px; line-height: 1.7; color: #0f5132;
+}
+.ht-title { font-weight: 800; color: #146c4c; margin-bottom: 2px; }
+
+.transfer-artifact-links { display: flex; flex-wrap: wrap; gap: 5px 10px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d7deea; }
+.transfer-artifact-links a,
+.transfer-dead a,
+.handoff-ticket a { color: var(--primary-d); text-decoration: none; font-size: 11px; font-weight: 600; }
+.transfer-artifact-links a:hover,
+.transfer-dead a:hover,
+.handoff-ticket a:hover { text-decoration: underline; }
+.transfer-dead a code,
+.handoff-ticket a code { font-size: 10.5px; }

@@ -4,6 +4,7 @@
 
 import { ribbonEdges, pointToPolyline, bboxOf, clamp } from '../src/core/geometry.js';
 import { classInfo } from '../src/core/model.js';
+import { buildNameGroups, reconcileSheetJoins } from '../src/core/transfer.js';
 
 const DEG = Math.PI / 180;
 
@@ -21,6 +22,7 @@ export const BOOKMARKS = {
   'bridgehead-split': { cx: -268, cy: 0, k: 3.5 },
   'alt-ramp': { cx: -292, cy: 0, k: 4.4 },
   'bus-stair': { cx: 70, cy: -2, k: 3.0 },
+  'transfer-cbq': { cx: 70, cy: -4, k: 2.5 },
   'maintenance-deck': { cx: 40, cy: 0, k: 1.7 },
 };
 
@@ -79,6 +81,7 @@ export class CartographyRenderer {
 
     const mode = state.mode;
     if (mode === 'bus') this.drawBusMap(state);
+    else if (mode === 'transfer') this.drawTransferMap(state);
     else if (mode === 'maintenance') this.drawMaintenanceMap(state);
     else this.drawCartography(state);
 
@@ -458,6 +461,379 @@ export class CartographyRenderer {
       }
     }
     ctx.restore();
+  }
+
+  drawTransferMap(state) {
+    const ctx = this.ctx;
+    const t = state.transfer || {};
+    const doc = t.doc;
+
+    // 道路并线源工程作为浅色底图（复用既有双线道路符号与渲染）
+    if (state.project) {
+      for (const road of state.project.roads) {
+        if (road.kind === 'centerline') continue;
+        this.drawDoubleLineRoad(road, { alpha: 0.2, label: false });
+      }
+    }
+
+    if (!doc) {
+      this.drawTransferEmptyHint();
+      return;
+    }
+
+    const report = t.sheetReport || reconcileSheetJoins(doc);
+    const now = typeof performance !== 'undefined' ? performance.now() : 0;
+    const focusTicket = t.focusTicketId
+      ? (t.plan?.tickets || []).find((x) => x.id === t.focusTicketId)
+      : (t.plan?.tickets?.[0] || null);
+
+    this.drawTransferSheets(doc);
+    this.drawTransferNameGroups(doc, t.plan);
+    this.drawTransferLinks(doc, focusTicket, now);
+    this.drawTransferWalkNodes(doc, focusTicket);
+    this.drawTransferGates(doc, t, focusTicket, now);
+    this.drawTransferJoinMarks(report);
+    this.drawTransferLegend(report);
+    void ctx;
+  }
+
+  drawTransferEmptyHint() {
+    const ctx = this.ctx;
+    ctx.save();
+    const w = 460, h = 132;
+    const x = (this.w - w) / 2, y = (this.h - h) / 2;
+    ctx.fillStyle = 'rgba(255,255,255,0.94)';
+    ctx.strokeStyle = '#c6d0e4'; ctx.lineWidth = 1.5;
+    roundRect(ctx, x, y, w, h, 12); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#0f3d7a'; ctx.font = 'bold 17px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('联票公交换乘寻路 · 道路并线的新用途', this.w / 2, y + 34);
+    ctx.fillStyle = '#475569'; ctx.font = '13px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('① 载入「站名相同」参照 A：同名并点归集候选，旧配对判为走不到的换乘', this.w / 2, y + 68);
+    ctx.fillText('② 替换为「闸口真连通」参照 B：侧别/方向/已核实步行链全过才出票', this.w / 2, y + 92);
+    ctx.fillStyle = '#146c4c'; ctx.font = 'bold 12.5px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('或点击「▶ 从画布重放交接」一次跑通七个节拍并查到可兑现券', this.w / 2, y + 116);
+    ctx.restore();
+  }
+
+  drawTransferSheets(doc) {
+    const ctx = this.ctx;
+    for (const sheet of doc.sheets || []) {
+      const b = sheet.bbox;
+      const c = [
+        this.worldToScreen(b.minX, b.minY, 0), this.worldToScreen(b.maxX, b.minY, 0),
+        this.worldToScreen(b.maxX, b.maxY, 0), this.worldToScreen(b.minX, b.maxY, 0),
+      ];
+      ctx.save();
+      ctx.fillStyle = 'rgba(123,44,191,0.045)';
+      ctx.strokeStyle = 'rgba(123,44,191,0.55)'; ctx.lineWidth = 1.4; ctx.setLineDash([8, 6]);
+      ctx.beginPath(); ctx.moveTo(c[0].x, c[0].y);
+      for (let i = 1; i < 4; i++) ctx.lineTo(c[i].x, c[i].y);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.setLineDash([]);
+      this.drawScreenLabel(c[0].x + 8, c[0].y + 14, `${sheet.id} ${sheet.name}`, '#7b2cbf', true);
+      ctx.restore();
+    }
+    const seamTop = this.worldToScreen(0, (doc.sheets?.[0]?.bbox?.maxY) ?? 280, 0);
+    const seamBottom = this.worldToScreen(0, (doc.sheets?.[0]?.bbox?.minY) ?? -280, 0);
+    this.strokePath([seamTop, seamBottom], 'rgba(123,44,191,0.8)', 2, [10, 7]);
+    this.drawScreenLabel(seamTop.x + 8, seamTop.y + 26, '跨图幅接边缝 x=0', '#7b2cbf', true);
+  }
+
+  drawTransferNameGroups(doc, plan) {
+    const ctx = this.ctx;
+    const groups = plan?.groups || buildNameGroups(doc);
+    const byId = new Map((doc.stations || []).map((s) => [s.id, s]));
+    ctx.save();
+    for (const g of groups) {
+      const ss = (g.stationInstanceIds || []).map((id) => byId.get(id)).filter(Boolean);
+      for (let i = 0; i < ss.length - 1; i++) {
+        const a = this.worldToScreen(ss[i].x, ss[i].y, ss[i].z ?? 0);
+        const b = this.worldToScreen(ss[i + 1].x, ss[i + 1].y, ss[i + 1].z ?? 0);
+        this.strokePath([a, b], 'rgba(65,80,107,0.75)', 2, [3, 5]);
+      }
+      if (ss.length >= 2) {
+        const mid = {
+          x: ss.reduce((a, s) => a + s.x / ss.length, 0),
+          y: ss.reduce((a, s) => a + s.y / ss.length, 0),
+        };
+        const p = this.worldToScreen(mid.x, mid.y, 0);
+        this.drawScreenLabel(p.x + 10, p.y - 10, `按站名并点 ${g.name}（${g.id}）`, '#41506b', true);
+      }
+    }
+    ctx.restore();
+  }
+
+  drawTransferLinks(doc, focusTicket, now) {
+    const ctx = this.ctx;
+    const links = doc.gateLinks || [];
+    const focusEdgeIds = new Set(focusTicket?.walkPath?.edgeIds || []);
+
+    for (const e of links) {
+      const pts = (e.points || []).map((p, i) => this.worldToScreen(p[0], p[1], e.levels?.[i] ?? 0));
+      if (pts.length < 2) continue;
+      if (e.verified === false) {
+        this.strokePath(pts, '#e63946', 3.2, [9, 6]);
+        const mid = pts[Math.floor(pts.length / 2)];
+        ctx.save();
+        ctx.fillStyle = '#e63946'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(mid.x, mid.y, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('✕', mid.x, mid.y + 0.5);
+        this.drawScreenLabel(mid.x + 16, mid.y - 10, `${e.id} 站名推断边·不计连通`, '#9b1c2e', true);
+        ctx.restore();
+        continue;
+      }
+      if (focusEdgeIds.has(e.id)) continue; // 胜出链最后叠加高亮
+      if (e.type === 'stair') {
+        this.strokePath(pts, '#e8833a', 3.2);
+        this.drawStepTicks(pts);
+        if (e.id === 'STAIR-01') {
+          const m = pts[Math.min(1, pts.length - 1)];
+          this.drawScreenLabel(m.x + 8, m.y - 12, 'STAIR-01 跨层楼梯 30级', '#c2410c', true);
+        }
+      } else if (e.type === 'overpass') {
+        this.strokePath(pts, '#219ebc', 3.2, [10, 6]);
+      } else {
+        this.strokePath(pts, '#7c8aa0', 2.4);
+      }
+    }
+
+    // 可兑现券步行链：绿色 casing + 流动虚线蚂蚁 + 方向箭头
+    if (focusTicket?.walkPath?.edgeIds?.length) {
+      const byId = new Map(links.map((e) => [e.id, e]));
+      const wp = focusTicket.walkPath;
+      const pathPts = [];
+      wp.edgeIds.forEach((eid, i) => {
+        const e = byId.get(eid);
+        if (!e?.points?.length) return;
+        let ep = e.points.map((p, j) => this.worldToScreen(p[0], p[1], e.levels?.[j] ?? 0));
+        const fromId = wp.nodeIds[i];
+        const toId = wp.nodeIds[i + 1];
+        if (e.from !== fromId || e.to !== toId) ep = ep.reverse();
+        if (pathPts.length) ep = ep.slice(1);
+        pathPts.push(...ep);
+      });
+      if (pathPts.length >= 2) {
+        this.strokePath(pathPts, 'rgba(15,81,50,0.95)', 8.5);
+        this.strokePath(pathPts, '#16a34a', 4.2);
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.lineWidth = 2;
+        ctx.setLineDash([10, 9]); ctx.lineDashOffset = -now / 35;
+        this.tracePath(pathPts); ctx.stroke();
+        ctx.restore();
+        this.drawPathArrows(pathPts, '#0f5132');
+        const mid = pathPts[Math.floor(pathPts.length / 2)];
+        this.drawScreenLabel(mid.x + 10, mid.y + 16,
+          `可兑现券链 ${focusTicket.couponNo} · ${wp.lengthM}m`, '#146c4c', true);
+      }
+    }
+  }
+
+  drawPathArrows(pts, color) {
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.fillStyle = color;
+    for (const frac of [0.28, 0.62, 0.9]) {
+      const seg = this.pointAlongPolyline(pts, frac);
+      if (!seg) continue;
+      const { p, angle } = seg;
+      const size = 7;
+      ctx.beginPath();
+      ctx.moveTo(p.x + Math.cos(angle) * size, p.y + Math.sin(angle) * size);
+      ctx.lineTo(p.x + Math.cos(angle + 2.5) * size, p.y + Math.sin(angle + 2.5) * size);
+      ctx.lineTo(p.x + Math.cos(angle - 2.5) * size, p.y + Math.sin(angle - 2.5) * size);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  pointAlongPolyline(pts, frac) {
+    const lengths = [];
+    let total = 0;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const l = Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y);
+      lengths.push(l); total += l;
+    }
+    let target = total * frac;
+    for (let i = 0; i < lengths.length; i++) {
+      if (target <= lengths[i] || i === lengths.length - 1) {
+        const a = pts[i], b = pts[i + 1];
+        const t = lengths[i] ? target / lengths[i] : 0;
+        return {
+          p: { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t },
+          angle: Math.atan2(b.y - a.y, b.x - a.x),
+        };
+      }
+      target -= lengths[i];
+    }
+    return null;
+  }
+
+  drawTransferWalkNodes(doc, focusTicket) {
+    const ctx = this.ctx;
+    const onPath = new Set(focusTicket?.walkPath?.nodeIds || []);
+    for (const n of doc.walkNodes || []) {
+      const p = this.worldToScreen(n.x, n.y, n.z ?? 0);
+      const hot = onPath.has(n.id);
+      ctx.save();
+      ctx.fillStyle = hot ? '#16a34a' : '#5b6b85';
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(p.x, p.y, hot ? 4.5 : 3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.restore();
+      this.drawScreenLabel(p.x + 6, p.y + 5, n.id, hot ? '#146c4c' : '#5b6b85', true);
+    }
+  }
+
+  drawTransferGates(doc, t, focusTicket, now) {
+    const ctx = this.ctx;
+    for (const g of doc.gates || []) {
+      const p = this.worldToScreen(g.x, g.y, g.z ?? 0);
+      const isRedeem = focusTicket?.redeem?.gateId === g.id;
+      const isArrival = focusTicket?.arrival?.gateId === g.id;
+      if (t.hoverPick === g.id) {
+        ctx.save(); ctx.strokeStyle = 'rgba(47,111,237,0.9)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 13, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      }
+      if (isRedeem) {
+        const r = 11 + (Math.sin(now / 220) + 1) * 2.2;
+        ctx.save(); ctx.strokeStyle = 'rgba(31,157,107,0.85)'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      }
+      if (isArrival) {
+        ctx.save(); ctx.strokeStyle = 'rgba(224,138,30,0.9)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 12, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      }
+      const color = g.operational === false ? '#9aa3b2'
+        : g.role === 'redeem' ? '#1f9d6b'
+        : g.role === 'entry' ? '#2a9d8f'
+        : g.role === 'exit' ? '#e8833a' : '#64748b';
+      ctx.save();
+      ctx.fillStyle = color; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 8.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 10px "PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const glyph = g.role === 'redeem' ? '兑' : g.role === 'entry' ? '入' : g.role === 'exit' ? '出' : '闸';
+      ctx.fillText(glyph, p.x, p.y + 0.5);
+      ctx.restore();
+      this.drawScreenLabel(p.x + 11, p.y - 11, `${g.id} ${g.side || '?'}侧/${g.direction || '?'}${g.ticketRedeem ? '·可核销' : ''}`, '#26314a', true);
+    }
+    // 站点符号（闸口之后画，确保同名站方块可见）
+    for (const s of doc.stations || []) {
+      const p = this.worldToScreen(s.x, s.y, s.z ?? 0);
+      const cbq = s.name?.includes('中央桥');
+      ctx.save();
+      if (cbq) {
+        ctx.strokeStyle = 'rgba(184,134,11,0.8)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 16 + (Math.sin(now / 300) + 1) * 1.2, 0, Math.PI * 2); ctx.stroke();
+      }
+      if (s.layer === 'elevated') {
+        ctx.fillStyle = '#e08a1e'; ctx.strokeStyle = '#7c3c15'; ctx.lineWidth = 1.5;
+        roundRect(ctx, p.x - 9, p.y - 9, 18, 18, 3); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('高', p.x, p.y + 0.5);
+      } else {
+        ctx.fillStyle = '#1d4ed8'; ctx.strokeStyle = '#0b2a8a'; ctx.lineWidth = 1.5;
+        roundRect(ctx, p.x - 10, p.y - 8, 20, 16, 3); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('巴', p.x, p.y + 0.5);
+      }
+      ctx.restore();
+      this.drawScreenLabel(p.x + 13, p.y + (s.layer === 'elevated' ? -15 : 20),
+        `${s.name} ${s.id} z=${s.z ?? 0}`, '#1c2433', true);
+    }
+  }
+
+  drawTransferJoinMarks(report) {
+    const ctx = this.ctx;
+    for (const j of report.joins || []) {
+      const a = this.worldToScreen(j.a.x, j.a.y, j.a.z ?? 0);
+      const b = this.worldToScreen(j.b.x, j.b.y, j.b.z ?? 0);
+      if (!j.ok) {
+        this.strokePath([a, b], '#e63946', 2.4, [6, 5]);
+        for (const p of [a, b]) {
+          ctx.save(); ctx.fillStyle = '#e63946'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y - 6); ctx.lineTo(p.x + 6, p.y); ctx.lineTo(p.x, p.y + 6); ctx.lineTo(p.x - 6, p.y);
+          ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+        }
+        const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        this.drawScreenLabel(mx + 10, my - 12, `接边偏差 ${j.id} Δ=${j.deltaM}m > ${j.toleranceM}m`, '#9b1c2e', true);
+      } else {
+        const c = j.canonical ? this.worldToScreen(j.canonical.x, j.canonical.y, j.canonical.z ?? 0) : a;
+        ctx.save();
+        ctx.fillStyle = '#7b2cbf'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(c.x, c.y, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('接', c.x, c.y + 0.5);
+        ctx.restore();
+        this.drawScreenLabel(c.x + 9, c.y - 9, `${j.id} OK`, '#7b2cbf', true);
+      }
+    }
+  }
+
+  drawTransferLegend(report) {
+    const ctx = this.ctx;
+    const rows = [
+      ['box', '#e08a1e', '高架同名站（z=9）'],
+      ['box', '#1d4ed8', '地面同名站（z=0）'],
+      ['dotline', '#6b7689', '按站名并点（省检索）'],
+      ['line', '#7c8aa0', '已核实步行边'],
+      ['line', '#e8833a', '跨层楼梯'],
+      ['dash', '#219ebc', '人行天桥'],
+      ['reddash', '#e63946', '站名推断 / 走不到的配对'],
+      ['path', '#16a34a', '可兑现券步行链'],
+      ['join', '#7b2cbf', '跨图幅接边 OK'],
+      ['badjoin', '#e63946', '接边偏差 > 容差'],
+    ];
+    const w = 212, rowH = 16, h = 30 + rows.length * rowH + 14;
+    const x = 12, y = 12;
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,255,255,0.92)';
+    ctx.strokeStyle = '#c6d0e4'; ctx.lineWidth = 1;
+    roundRect(ctx, x, y, w, h, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#0f3d7a'; ctx.font = 'bold 12px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText('联票换乘图例', x + 12, y + 15);
+    rows.forEach(([kind, color, label], i) => {
+      const ry = y + 32 + i * rowH;
+      const sx = x + 14;
+      ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2.5;
+      if (kind === 'box') { roundRect(ctx, sx, ry - 5, 12, 10, 2); ctx.fill(); }
+      else if (kind === 'dotline') { ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(sx, ry); ctx.lineTo(sx + 20, ry); ctx.stroke(); ctx.setLineDash([]); }
+      else if (kind === 'dash') { ctx.setLineDash([7, 5]); ctx.beginPath(); ctx.moveTo(sx, ry); ctx.lineTo(sx + 20, ry); ctx.stroke(); ctx.setLineDash([]); }
+      else if (kind === 'reddash') { ctx.setLineDash([6, 4]); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(sx, ry); ctx.lineTo(sx + 20, ry); ctx.stroke(); ctx.setLineDash([]); }
+      else if (kind === 'path') { ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(sx, ry); ctx.lineTo(sx + 20, ry); ctx.stroke(); }
+      else if (kind === 'join') { ctx.beginPath(); ctx.arc(sx + 10, ry, 5, 0, Math.PI * 2); ctx.fill(); }
+      else if (kind === 'badjoin') {
+        ctx.beginPath(); ctx.moveTo(sx + 10, ry - 6); ctx.lineTo(sx + 16, ry); ctx.lineTo(sx + 10, ry + 6); ctx.lineTo(sx + 4, ry); ctx.closePath(); ctx.fill();
+      } else { ctx.beginPath(); ctx.moveTo(sx, ry); ctx.lineTo(sx + 20, ry); ctx.stroke(); }
+      ctx.fillStyle = '#33415c'; ctx.font = '10.5px "PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.fillText(label, x + 40, ry + 0.5);
+    });
+    const bad = report?.joins?.some((j) => !j.ok);
+    if (bad) {
+      ctx.fillStyle = '#9b1c2e'; ctx.font = 'bold 11px "PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText('⚠ 存在未通过接边，请在右侧执行回接修复', x + 12, y + h - 10);
+    }
+    ctx.restore();
+  }
+
+  // 换乘模式屏幕拾取：闸口 / 同名站 / 步行锚点
+  pickTransfer(sx, sy, state) {
+    this.state = state;
+    const doc = state.transfer?.doc;
+    if (!doc) return [];
+    const hits = [];
+    const consider = (id, kind, x, y, z, radius) => {
+      const p = this.worldToScreen(x ?? 0, y ?? 0, z ?? 0);
+      const d = Math.hypot(sx - p.x, sy - p.y);
+      if (d <= radius) hits.push({ id, kind, distancePx: Math.round(d * 10) / 10 });
+    };
+    for (const g of doc.gates || []) consider(g.id, 'gate', g.x, g.y, g.z ?? 0, 15);
+    for (const s of doc.stations || []) consider(s.id, 'station', s.x, s.y, s.z ?? 0, 14);
+    for (const n of doc.walkNodes || []) consider(n.id, 'walk', n.x, n.y, n.z ?? 0, 11);
+    return hits.sort((a, b) => a.distancePx - b.distancePx);
   }
 
   drawMaintenanceMap(state) {

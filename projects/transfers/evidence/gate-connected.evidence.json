@@ -1,0 +1,598 @@
+{
+  "schema": "transfer-evidence/1",
+  "evidenceId": "EV-GATE-CONNECTED-20261207",
+  "title": "「闸口真连通」结论依据 · 中央桥联票换乘 LQ-CBQ-B12-BT1",
+  "conclusion": "G-CBQ-E-N（高架中央桥北侧出站闸）→ 经实测北楼梯 GL-CBQ-EV-N、源件锁定楼梯 STAIR-01、公交站步行段 PED-W1 → P-BUS-01 → G-CBQ-G-N（地面中央桥北侧联票兑现闸）存在已核实有向步行链，全长 35.5m；七个裁决门全部通过，联票券 LQ-CBQ-B12-BT1 可在 G-CBQ-G-N 兑现。旧按站名配对 G-CBQ-E-S→G-CBQ-G-N 虽有跨层几何，却因授权入口侧为 north 而被 SIDE_DIRECTION 阻断，且 A 参照中仅有 verified:false 的 name-inferred 边，不得出票。",
+  "establishedAt": "2026-12-07T01:53:10.593Z",
+  "establishedAtCn": "2026-12-07 09:53:10 (Asia/Shanghai)",
+  "survey": {
+    "surveyId": "SURVEY-CBQ-GATE-20261207",
+    "surveyedAt": "2026-12-07T00:40:00+08:00",
+    "surveyor": "制图画布联票交接",
+    "method": "闸口台账实测 + 与 projects/road-merge-bridge-ramp.project.json 中 busNetwork 步行链逐点核对",
+    "conclusion": "中央桥高架北口 G-CBQ-E-N 经跨层扶梯接人行天桥北台，再经 STAIR-01/PED-W1 到地面北侧联票兑现闸 G-CBQ-G-N，方向与侧别全部成立"
+  },
+  "inputReferences": {
+    "nameSame": {
+      "path": "projects/transfers/inputs/station-name-same.input.json",
+      "sha256": "8a3089db3f5bb97d95f71aab8939327db26e031adeea37a9be9208002701d8c7"
+    },
+    "gateConnected": {
+      "path": "projects/transfers/inputs/gate-connected.input.json",
+      "sha256": "87acff7d69545b499c9902373f8222a255dfb3988b854c3e6717afb21c8bb116"
+    },
+    "sourceProject": {
+      "path": "projects/road-merge-bridge-ramp.project.json",
+      "sha256": "deadd3899328fdb63f2cf5dbc0be9d2bb74fa469bef0405b9ad609ebfa8299a2"
+    },
+    "sourceFactory": {
+      "path": "src/core/sample.js",
+      "sha256": "04c07ee8a3756452bc4ef40daf7d154f7e236d07fbcaa76f7f2b47e9356bc963"
+    },
+    "engine": {
+      "path": "src/core/transfer.js",
+      "sha256": "2f477c887948ed99e9f00067e5fa072094d059340166487745fa101d54cc4ee7"
+    },
+    "paperGenerator": {
+      "path": "src/core/paper-sheet.js",
+      "sha256": "3162869ed2cee7a7f57428b92ce1703a74a90bd7455eb52ef17804ef859a242e"
+    }
+  },
+  "sourceCrossChecks": {
+    "ok": true,
+    "checks": [
+      {
+        "id": "X-BS01",
+        "kind": "busStop",
+        "ref": "BS-01",
+        "ok": true,
+        "detail": "BS-01 中央桥公交站 (70,12) side=north routes=B12",
+        "expect": {
+          "name": "中央桥公交站",
+          "x": 70,
+          "y": 12,
+          "side": "north",
+          "routes": [
+            "B12"
+          ]
+        },
+        "actual": {
+          "id": "BS-01",
+          "name": "中央桥公交站",
+          "x": 70,
+          "y": 12,
+          "side": "north",
+          "routes": [
+            "B12"
+          ]
+        }
+      },
+      {
+        "id": "X-PBUS01",
+        "kind": "pedNode",
+        "ref": "P-BUS-01",
+        "ok": true,
+        "detail": "P-BUS-01 (70,12,z=0)",
+        "expect": {
+          "x": 70,
+          "y": 12,
+          "z": 0
+        },
+        "actual": {
+          "id": "P-BUS-01",
+          "x": 70,
+          "y": 12,
+          "z": 0
+        }
+      },
+      {
+        "id": "X-PSTB",
+        "kind": "pedNode",
+        "ref": "P-ST-B",
+        "ok": true,
+        "detail": "P-ST-B (70,16,z=0)",
+        "expect": {
+          "x": 70,
+          "y": 16,
+          "z": 0
+        },
+        "actual": {
+          "id": "P-ST-B",
+          "x": 70,
+          "y": 16,
+          "z": 0
+        }
+      },
+      {
+        "id": "X-PPBN",
+        "kind": "pedNode",
+        "ref": "P-PB-N",
+        "ok": true,
+        "detail": "P-PB-N (70,26,z=5.4)",
+        "expect": {
+          "x": 70,
+          "y": 26,
+          "z": 5.4
+        },
+        "actual": {
+          "id": "P-PB-N",
+          "x": 70,
+          "y": 26,
+          "z": 5.4
+        }
+      },
+      {
+        "id": "X-PPBS",
+        "kind": "pedNode",
+        "ref": "P-PB-S",
+        "ok": true,
+        "detail": "P-PB-S (70,-26,z=5.4)",
+        "expect": {
+          "x": 70,
+          "y": -26,
+          "z": 5.4
+        },
+        "actual": {
+          "id": "P-PB-S",
+          "x": 70,
+          "y": -26,
+          "z": 5.4
+        }
+      },
+      {
+        "id": "X-PST2",
+        "kind": "pedNode",
+        "ref": "P-ST2-B",
+        "ok": true,
+        "detail": "P-ST2-B (70,-30,z=0)",
+        "expect": {
+          "x": 70,
+          "y": -30,
+          "z": 0
+        },
+        "actual": {
+          "id": "P-ST2-B",
+          "x": 70,
+          "y": -30,
+          "z": 0
+        }
+      },
+      {
+        "id": "X-STAIR01",
+        "kind": "pedEdge",
+        "ref": "STAIR-01",
+        "ok": true,
+        "detail": "STAIR-01 P-ST-B↔P-PB-N levels=[0,2.7,5.4] steps=30",
+        "expect": {
+          "from": "P-ST-B",
+          "to": "P-PB-N",
+          "levels": [
+            0,
+            2.7,
+            5.4
+          ],
+          "steps": 30
+        },
+        "actual": {
+          "id": "STAIR-01",
+          "from": "P-ST-B",
+          "to": "P-PB-N",
+          "levels": [
+            0,
+            2.7,
+            5.4
+          ],
+          "steps": 30
+        }
+      },
+      {
+        "id": "X-PEDW1",
+        "kind": "pedEdge",
+        "ref": "PED-W1",
+        "ok": true,
+        "detail": "PED-W1 P-BUS-01↔P-ST-B levels=[0,0] steps=-",
+        "expect": {
+          "from": "P-BUS-01",
+          "to": "P-ST-B"
+        },
+        "actual": {
+          "id": "PED-W1",
+          "from": "P-BUS-01",
+          "to": "P-ST-B",
+          "levels": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "X-PEDOB",
+        "kind": "pedEdge",
+        "ref": "PED-OB",
+        "ok": true,
+        "detail": "PED-OB P-PB-N↔P-PB-S levels=[5.4,5.4,5.4] steps=-",
+        "expect": {
+          "from": "P-PB-N",
+          "to": "P-PB-S"
+        },
+        "actual": {
+          "id": "PED-OB",
+          "from": "P-PB-N",
+          "to": "P-PB-S",
+          "levels": [
+            5.4,
+            5.4,
+            5.4
+          ]
+        }
+      },
+      {
+        "id": "X-STAIR02",
+        "kind": "pedEdge",
+        "ref": "STAIR-02",
+        "ok": true,
+        "detail": "STAIR-02 P-PB-S↔P-ST2-B levels=[5.4,2.7,0] steps=30",
+        "expect": {
+          "from": "P-PB-S",
+          "to": "P-ST2-B",
+          "levels": [
+            5.4,
+            2.7,
+            0
+          ],
+          "steps": 30
+        },
+        "actual": {
+          "id": "STAIR-02",
+          "from": "P-PB-S",
+          "to": "P-ST2-B",
+          "levels": [
+            5.4,
+            2.7,
+            0
+          ],
+          "steps": 30
+        }
+      },
+      {
+        "id": "X-EMAIN",
+        "kind": "road",
+        "ref": "E-MAIN",
+        "ok": true,
+        "detail": "E-MAIN elevation=9；核对点距折线 0m",
+        "expect": {
+          "elevation": 9,
+          "pointNear": [
+            70,
+            0
+          ]
+        },
+        "actual": {
+          "id": "E-MAIN",
+          "elevation": 9,
+          "points": [
+            [
+              -200,
+              0
+            ],
+            [
+              -120,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              120,
+              0
+            ],
+            [
+              200,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ]
+        }
+      }
+    ],
+    "checkedAt": "2026-12-07T01:53:10.613Z"
+  },
+  "roadMergePrecedent": {
+    "pair": [
+      "G-MAIN",
+      "E-MAIN"
+    ],
+    "outcome": "TOPOLOGICAL_JUNCTION",
+    "gates": [
+      {
+        "code": "GAP_MAX",
+        "pass": false,
+        "detail": "对应最大间距 160m ≤ 13m"
+      },
+      {
+        "code": "GAP_MEAN",
+        "pass": false,
+        "detail": "对应平均间距 67.782258m ≤ 11m"
+      },
+      {
+        "code": "NEAREST_MEAN",
+        "pass": false,
+        "detail": "双向最近平均 11.602823m ≤ 10m"
+      },
+      {
+        "code": "BEARING",
+        "pass": true,
+        "detail": "走向夹角 0° ≤ 24°"
+      },
+      {
+        "code": "LENGTH_RATIO",
+        "pass": true,
+        "detail": "长度比 0.694444 ≥ 0.6"
+      },
+      {
+        "code": "ELEVATION",
+        "pass": false,
+        "detail": "接触标高差 9m（transfer-link；代表标高差 9m）≤ 1m"
+      },
+      {
+        "code": "CLASS",
+        "pass": false,
+        "detail": "等级 arterial(主干路) vs expressway(快速路)"
+      },
+      {
+        "code": "CONNECTOR_ROLE",
+        "pass": true,
+        "detail": "匝道/连接道不并入主线示意中心线"
+      }
+    ],
+    "blocked": [
+      "GAP_MAX",
+      "GAP_MEAN",
+      "NEAREST_MEAN",
+      "ELEVATION",
+      "CLASS"
+    ],
+    "transferLinks": [
+      "TL-BH"
+    ],
+    "note": "道路并线对 E-MAIN/G-MAIN 的裁决与本次同构：投影重合不等于真连通，须过标高/等级/转接链多门裁决"
+  },
+  "ticket": {
+    "id": "JT-CBQ-B12-BT1-G-CBQ-G-N",
+    "couponNo": "LQ-CBQ-B12-BT1",
+    "productId": "JT-CBQ-B12-BT1",
+    "productName": "联票·12路⇄中央桥高架快线（中央桥）",
+    "stationName": "中央桥站",
+    "arrival": {
+      "stationId": "ST-CBQ-E",
+      "stationName": "中央桥站",
+      "layer": "elevated",
+      "gateId": "G-CBQ-E-N",
+      "gateName": "高架中央桥站·北口闸机",
+      "side": "north",
+      "direction": "out",
+      "position": {
+        "x": 70,
+        "y": 6,
+        "z": 9
+      }
+    },
+    "redeem": {
+      "gateId": "G-CBQ-G-N",
+      "gateName": "地面中央桥站·北侧联票兑现闸口",
+      "side": "north",
+      "direction": "in",
+      "position": {
+        "x": 70,
+        "y": 13.5,
+        "z": 0
+      },
+      "redemption": "联票换乘券在该闸口核销兑现（目标线路进站闸机）"
+    },
+    "walkPath": {
+      "nodeIds": [
+        "G-CBQ-E-N",
+        "P-PB-N",
+        "P-ST-B",
+        "P-BUS-01",
+        "G-CBQ-G-N"
+      ],
+      "edgeIds": [
+        "GL-CBQ-EV-N",
+        "STAIR-01",
+        "PED-W1",
+        "GL-CBQ-GN"
+      ],
+      "lengthM": 35.5,
+      "nodes": [
+        {
+          "id": "G-CBQ-E-N",
+          "name": "高架中央桥站·北口闸机",
+          "x": 70,
+          "y": 6,
+          "z": 9,
+          "kind": "gate"
+        },
+        {
+          "id": "P-PB-N",
+          "name": "人行天桥北台",
+          "x": 70,
+          "y": 26,
+          "z": 5.4,
+          "kind": "walk"
+        },
+        {
+          "id": "P-ST-B",
+          "name": "跨层楼梯下口（北）",
+          "x": 70,
+          "y": 16,
+          "z": 0,
+          "kind": "walk"
+        },
+        {
+          "id": "P-BUS-01",
+          "name": "中央桥地面站站台",
+          "x": 70,
+          "y": 12,
+          "z": 0,
+          "kind": "walk"
+        },
+        {
+          "id": "G-CBQ-G-N",
+          "name": "地面中央桥站·北侧联票兑现闸口",
+          "x": 70,
+          "y": 13.5,
+          "z": 0,
+          "kind": "gate"
+        }
+      ]
+    },
+    "adjudication": [
+      {
+        "code": "NAME_MATCH",
+        "pass": true,
+        "detail": "中央桥站（elevated z=9） ↔ 中央桥站（ground z=0）｜站名组 NG-CBQ"
+      },
+      {
+        "code": "TICKET_COVERS",
+        "pass": true,
+        "detail": "联票产品 JT-CBQ-B12-BT1《联票·12路⇄中央桥高架快线（中央桥）》覆盖 B12 ⇄ BT1"
+      },
+      {
+        "code": "GATE_PRESENT",
+        "pass": true,
+        "detail": "到达闸口 G-CBQ-E-N《高架中央桥站·北口闸机》侧=north 方向=out z=9"
+      },
+      {
+        "code": "REDEEM_GATE_PRESENT",
+        "pass": true,
+        "detail": "兑现闸口 G-CBQ-G-N《地面中央桥站·北侧联票兑现闸口》侧=north 方向=in z=0｜联票核销=是"
+      },
+      {
+        "code": "GATE_OPERATIONAL",
+        "pass": true,
+        "detail": "到达闸口运营状态：运营"
+      },
+      {
+        "code": "GATE_OPERATIONAL",
+        "pass": true,
+        "detail": "兑现闸口运营状态：运营"
+      },
+      {
+        "code": "SIDE_DIRECTION",
+        "pass": true,
+        "detail": "联票授权到达入口侧=north，实际到达闸口侧=north（一致）；到达闸方向 out（须可出站）✓；兑现闸方向 in（须可进站核销）✓"
+      },
+      {
+        "code": "GATE_CONNECTED",
+        "pass": true,
+        "detail": "有向闸口步行图存在真连通链：G-CBQ-E-N → P-PB-N → P-ST-B → P-BUS-01 → G-CBQ-G-N（GL-CBQ-EV-N,STAIR-01,PED-W1,GL-CBQ-GN，约 35.5m）"
+      }
+    ],
+    "validMinutes": 120,
+    "redeemable": true,
+    "printedAt": "2026-12-07T01:53:10.612Z"
+  },
+  "candidateMatrix": [
+    {
+      "productId": "JT-LX-B12-BT1",
+      "candidateId": "CAND-JT-LX-B12-BT1-NAME",
+      "arrivalGateId": null,
+      "redeemGateId": "G-LX-G-N",
+      "outcome": "NAME_SAME_DEAD_TRANSFER",
+      "blocked": [
+        "GATE_PRESENT",
+        "REDEEM_GATE_PRESENT",
+        "SIDE_DIRECTION",
+        "GATE_CONNECTED"
+      ],
+      "pathNodeIds": null
+    },
+    {
+      "productId": "JT-CBQ-B12-BT1",
+      "candidateId": "CAND-JT-CBQ-B12-BT1-G-CBQ-E-N-G-CBQ-G-N",
+      "arrivalGateId": "G-CBQ-E-N",
+      "redeemGateId": "G-CBQ-G-N",
+      "outcome": "REDEEMABLE_TRANSFER",
+      "blocked": [],
+      "pathNodeIds": [
+        "G-CBQ-E-N",
+        "P-PB-N",
+        "P-ST-B",
+        "P-BUS-01",
+        "G-CBQ-G-N"
+      ]
+    },
+    {
+      "productId": "JT-CBQ-B12-BT1",
+      "candidateId": "CAND-JT-CBQ-B12-BT1-G-CBQ-E-S-G-CBQ-G-N",
+      "arrivalGateId": "G-CBQ-E-S",
+      "redeemGateId": "G-CBQ-G-N",
+      "outcome": "NAME_SAME_DEAD_TRANSFER",
+      "blocked": [
+        "SIDE_DIRECTION"
+      ],
+      "pathNodeIds": [
+        "G-CBQ-E-S",
+        "P-PB-S",
+        "P-PB-N",
+        "P-ST-B",
+        "P-BUS-01",
+        "G-CBQ-G-N"
+      ]
+    },
+    {
+      "productId": "JT-DQ-B12-BT1",
+      "candidateId": "CAND-JT-DQ-B12-BT1-NAME",
+      "arrivalGateId": null,
+      "redeemGateId": "G-DQ-G-N",
+      "outcome": "NAME_SAME_DEAD_TRANSFER",
+      "blocked": [
+        "GATE_PRESENT",
+        "REDEEM_GATE_PRESENT",
+        "SIDE_DIRECTION",
+        "GATE_CONNECTED"
+      ],
+      "pathNodeIds": null
+    }
+  ],
+  "nameSameReferenceVerdict": {
+    "planDocId": "ref-station-name-same",
+    "evaluatedCandidates": 3,
+    "ticketCount": 0,
+    "cbq": {
+      "candidate": {
+        "id": "CAND-JT-CBQ-B12-BT1-G-CBQ-E-S-G-CBQ-G-N",
+        "productId": "JT-CBQ-B12-BT1",
+        "arrivalGateId": "G-CBQ-E-S",
+        "redeemGateId": "G-CBQ-G-N",
+        "heuristic": "finite-gate-pair",
+        "distanceM": 19.5,
+        "sideMatch": false,
+        "authorizedSideMatch": false,
+        "score": 19.5
+      },
+      "outcome": "NAME_SAME_DEAD_TRANSFER",
+      "blocked": [
+        "SIDE_DIRECTION",
+        "GATE_CONNECTED"
+      ],
+      "verdict": "站名相同但闸口裁决阻断（SIDE_DIRECTION、GATE_CONNECTED）：这是走不到的换乘，禁止打印为可兑现券"
+    }
+  },
+  "reproduction": {
+    "commands": [
+      "npm run build:project",
+      "node scripts/build-transfer-artifacts.mjs",
+      "node scripts/transfer-handoff.mjs",
+      "npm test",
+      "npm run smoke:dom"
+    ],
+    "handoff": "node scripts/transfer-handoff.mjs",
+    "ui": "npm run serve 后打开 http://127.0.0.1:8123/web/index.html ，切到「联票换乘」页签依次载入 A/B 并重放交接"
+  }
+}

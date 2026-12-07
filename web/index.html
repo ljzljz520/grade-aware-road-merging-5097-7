@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>道路并线制图台 · 双线桥接匝道样例</title>
+  <title>道路并线制图台 · 联票换乘寻路 / 双线桥接匝道</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -19,6 +19,7 @@
       <nav class="mode-tabs" aria-label="地图视图">
         <button type="button" data-mode="cartography" class="active">制图画布 · 合成</button>
         <button type="button" data-mode="bus">公交换乘图</button>
+        <button type="button" data-mode="transfer">联票换乘寻路</button>
         <button type="button" data-mode="maintenance">道路养护图</button>
       </nav>
       <div class="top-actions">
@@ -63,6 +64,16 @@
           <button type="button" class="btn ghost" id="btn-reset">重置为开场样例</button>
         </div>
         <div class="tool-group">
+          <h4>联票换乘（道路并线新用途）</h4>
+          <button type="button" class="btn primary" id="btn-transfer-name">① 载入「站名相同」参照 A</button>
+          <button type="button" class="btn primary" id="btn-transfer-gate">② 替换参照「闸口真连通」B</button>
+          <button type="button" class="btn success" id="btn-transfer-handoff">▶ 从画布重放交接</button>
+          <button type="button" class="btn warn" id="btn-sheet-check">校对跨图幅接边（调坐标重开）</button>
+          <button type="button" class="btn ghost" id="btn-transfer-file">载入本地参照 JSON…</button>
+          <input type="file" id="transfer-file-input" accept=".json,application/json" hidden />
+          <p class="hint">按站名并点只省检索；闸口一侧/方向/已核实步行连通全过才签发可兑现换乘券。两份参照均带源件出处。</p>
+        </div>
+        <div class="tool-group">
           <h4>引导走查</h4>
           <button type="button" class="btn success" id="btn-walkthrough">▶ 运行完整走查（16 拍）</button>
           <p class="hint">按需求叙事自动操作画布并逐项核对；结果显示在右侧“走查核对”。</p>
@@ -97,6 +108,16 @@
           <h3>走查核对</h3>
           <div id="walk-body" class="panel-body">
             <p class="muted">尚未运行。</p>
+          </div>
+        </section>
+        <section class="panel-section" id="sec-transfer">
+          <h3>联票换乘寻路 <span id="transfer-badge" class="badge">未载入参照</span></h3>
+          <div id="transfer-body" class="panel-body">
+            <p class="muted">切换到「联票换乘寻路」页签后，从左侧 ① 载入「站名相同」参照，或直接 ② 载入「闸口真连通」参照。</p>
+          </div>
+          <h4 class="subhead">交接重放节拍（画布与 Node 脚本同一逻辑）</h4>
+          <div id="transfer-handoff-body" class="panel-body">
+            <p class="muted">点击「▶ 从画布重放交接」：A 死换乘 → 源件核对 → 道路并线先例 → 替换参照 → 查到可兑现券 → 接边复校。</p>
           </div>
         </section>
       </aside>

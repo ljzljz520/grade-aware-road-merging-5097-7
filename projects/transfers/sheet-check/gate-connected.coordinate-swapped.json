@@ -1,0 +1,899 @@
+{
+  "schema": "joint-transfer-reference/1",
+  "id": "ref-gate-connected",
+  "kind": "gate-topology-reference",
+  "title": "「闸口真连通」参照输入 · 中央桥联票闸口-步行实测台账",
+  "subtitle": "闸口侧别/方向/运营状态 + 已核实有向步行链；既有步行链坐标标高照录道路并线源件",
+  "version": "2026-12-07.gate-survey",
+  "createdAt": "2026-12-07T00:40:00+08:00",
+  "coordinateUnit": "m",
+  "survey": {
+    "surveyId": "SURVEY-CBQ-GATE-20261207",
+    "surveyedAt": "2026-12-07T00:40:00+08:00",
+    "surveyor": "制图画布联票交接",
+    "method": "闸口台账实测 + 与 projects/road-merge-bridge-ramp.project.json 中 busNetwork 步行链逐点核对",
+    "conclusion": "中央桥高架北口 G-CBQ-E-N 经跨层扶梯接人行天桥北台，再经 STAIR-01/PED-W1 到地面北侧联票兑现闸 G-CBQ-G-N，方向与侧别全部成立"
+  },
+  "sources": [
+    {
+      "id": "SRC-ROAD-PROJECT",
+      "kind": "source-project",
+      "label": "道路并线制图工程（验收源件）",
+      "path": "projects/road-merge-bridge-ramp.project.json",
+      "locators": [
+        "busNetwork.busStops:BS-01",
+        "busNetwork.pedNodes:P-BUS-01/P-ST-B/P-PB-N/P-PB-S/P-ST2-B/P-METRO",
+        "busNetwork.pedEdges:PED-W1/STAIR-01/PED-OB/STAIR-02/PED-E2",
+        "roads:E-MAIN(elevation=9)"
+      ],
+      "note": "验收人可直接打开该工程文件，从闸口真连通视角核对本输入照录的节点坐标、标高与楼梯级数"
+    },
+    {
+      "id": "SRC-CORE-VERIFY",
+      "kind": "source-verifier",
+      "label": "既有乘客网络核对实现",
+      "path": "src/core/verify.js",
+      "locators": [
+        "verifyPassengerNetwork",
+        "pedShortestPath",
+        "PED-CROSS-STAIR"
+      ],
+      "note": "本输入的步行链沿用同一套可达性语义；换乘裁决在 src/core/transfer.js 中扩展到闸口侧别与方向"
+    },
+    {
+      "id": "SRC-GATE-SURVEY",
+      "kind": "gate-survey",
+      "label": "中央桥联票闸口实测台账（本文件）",
+      "path": "projects/transfers/inputs/gate-connected.input.json",
+      "note": "新增 BT1 高架站台 ST-CBQ-E、4 个闸口与 GL-CBQ-EV-N/S 两条跨层扶梯；其余链段全部来自源件"
+    }
+  ],
+  "sheets": [
+    {
+      "id": "SHEET-W",
+      "code": "CB-CORRIDOR-W",
+      "name": "中央桥走廊西图幅",
+      "bbox": {
+        "minX": -380,
+        "maxX": 0,
+        "minY": -280,
+        "maxY": 280
+      }
+    },
+    {
+      "id": "SHEET-E",
+      "code": "CB-CORRIDOR-E",
+      "name": "中央桥走廊东图幅",
+      "bbox": {
+        "minX": 0,
+        "maxX": 380,
+        "minY": -280,
+        "maxY": 280
+      }
+    }
+  ],
+  "sheetFeatures": [
+    {
+      "id": "SF-BN-W",
+      "sheetId": "SHEET-W",
+      "kind": "corridor-seam-point",
+      "name": "北公交走廊接边点（西幅抄绘）",
+      "x": 0,
+      "y": 12,
+      "z": 0
+    },
+    {
+      "id": "SF-BN-E",
+      "sheetId": "SHEET-E",
+      "kind": "corridor-seam-point",
+      "name": "北公交走廊接边点（东幅抄绘）",
+      "x": 12,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "id": "SF-DECK-W",
+      "sheetId": "SHEET-W",
+      "kind": "corridor-seam-point",
+      "name": "高架走廊接边点（西幅抄绘）",
+      "x": 0,
+      "y": 0,
+      "z": 9
+    },
+    {
+      "id": "SF-DECK-E",
+      "sheetId": "SHEET-E",
+      "kind": "corridor-seam-point",
+      "name": "高架走廊接边点（东幅抄绘）",
+      "x": 0,
+      "y": 0,
+      "z": 9
+    },
+    {
+      "id": "SF-SW-W",
+      "sheetId": "SHEET-W",
+      "kind": "corridor-seam-point",
+      "name": "南步行走廊接边点（西幅抄绘）",
+      "x": 0,
+      "y": -30,
+      "z": 0
+    },
+    {
+      "id": "SF-SW-E",
+      "sheetId": "SHEET-E",
+      "kind": "corridor-seam-point",
+      "name": "南步行走廊接边点（东幅抄绘）",
+      "x": 0,
+      "y": -30,
+      "z": 0
+    }
+  ],
+  "sheetJoins": [
+    {
+      "id": "SJ-SEAM-BUS-N",
+      "name": "北公交走廊跨图幅接边",
+      "key": "bus-north-corridor@seam-x=0",
+      "toleranceM": 1,
+      "canonical": [
+        0,
+        12,
+        0
+      ],
+      "a": {
+        "sheetId": "SHEET-W",
+        "featureId": "SF-BN-W"
+      },
+      "b": {
+        "sheetId": "SHEET-E",
+        "featureId": "SF-BN-E"
+      }
+    },
+    {
+      "id": "SJ-SEAM-DECK",
+      "name": "高架主线走廊跨图幅接边",
+      "key": "elevated-deck-corridor@seam-x=0",
+      "toleranceM": 1,
+      "canonical": [
+        0,
+        0,
+        9
+      ],
+      "a": {
+        "sheetId": "SHEET-W",
+        "featureId": "SF-DECK-W"
+      },
+      "b": {
+        "sheetId": "SHEET-E",
+        "featureId": "SF-DECK-E"
+      }
+    },
+    {
+      "id": "SJ-SEAM-SOUTH-WALK",
+      "name": "南步行走廊跨图幅接边",
+      "key": "south-walk-corridor@seam-x=0",
+      "toleranceM": 1,
+      "canonical": [
+        0,
+        -30,
+        0
+      ],
+      "a": {
+        "sheetId": "SHEET-W",
+        "featureId": "SF-SW-W"
+      },
+      "b": {
+        "sheetId": "SHEET-E",
+        "featureId": "SF-SW-E"
+      }
+    }
+  ],
+  "nameGroups": [
+    {
+      "id": "NG-LX",
+      "name": "立交西站",
+      "stationInstanceIds": [
+        "ST-LX-E",
+        "ST-LX-G"
+      ],
+      "mergeBasis": "站名台账精确同名（高架/地面）"
+    },
+    {
+      "id": "NG-CBQ",
+      "name": "中央桥站",
+      "stationInstanceIds": [
+        "ST-CBQ-E",
+        "ST-CBQ-G"
+      ],
+      "mergeBasis": "站名台账精确同名（高架/地面）"
+    },
+    {
+      "id": "NG-DQ",
+      "name": "东桥站",
+      "stationInstanceIds": [
+        "ST-DQ-E",
+        "ST-DQ-G"
+      ],
+      "mergeBasis": "站名台账精确同名（高架/地面）"
+    }
+  ],
+  "stations": [
+    {
+      "id": "ST-LX-E",
+      "name": "立交西站",
+      "layer": "elevated",
+      "level": 9,
+      "x": -120,
+      "y": 0,
+      "z": 9,
+      "routeIds": [
+        "BT1"
+      ],
+      "sourceRef": "E-MAIN / J-ER-NW(-120,0,z=9)"
+    },
+    {
+      "id": "ST-LX-G",
+      "name": "立交西站",
+      "layer": "ground",
+      "level": 0,
+      "x": -120,
+      "y": 12,
+      "z": 0,
+      "routeIds": [
+        "B12"
+      ],
+      "side": "north",
+      "sourceRef": "BS-02"
+    },
+    {
+      "id": "ST-CBQ-E",
+      "name": "中央桥站",
+      "layer": "elevated",
+      "level": 9,
+      "x": 70,
+      "y": 0,
+      "z": 9,
+      "routeIds": [
+        "BT1"
+      ],
+      "sourceRef": "E-MAIN 段 (0,0)→(120,0) 上 x=70"
+    },
+    {
+      "id": "ST-CBQ-G",
+      "name": "中央桥站",
+      "layer": "ground",
+      "level": 0,
+      "x": 70,
+      "y": 12,
+      "z": 0,
+      "routeIds": [
+        "B12"
+      ],
+      "side": "north",
+      "sourceRef": "BS-01 / P-BUS-01"
+    },
+    {
+      "id": "ST-DQ-E",
+      "name": "东桥站",
+      "layer": "elevated",
+      "level": 9,
+      "x": 220,
+      "y": 0,
+      "z": 9,
+      "routeIds": [
+        "BT1"
+      ],
+      "sourceRef": "E-MAIN 段 (200,0)→(300,0) 上 x=220"
+    },
+    {
+      "id": "ST-DQ-G",
+      "name": "东桥站",
+      "layer": "ground",
+      "level": 0,
+      "x": 220,
+      "y": 12,
+      "z": 0,
+      "routeIds": [
+        "B12"
+      ],
+      "side": "north",
+      "sourceRef": "BS-04"
+    }
+  ],
+  "routes": [
+    {
+      "id": "BT1",
+      "name": "中央桥高架快线（高架 BRT）",
+      "color": "#e08a1e",
+      "level": 9,
+      "stopInstanceIds": [
+        "ST-LX-E",
+        "ST-CBQ-E",
+        "ST-DQ-E"
+      ]
+    },
+    {
+      "id": "B12",
+      "name": "12路 东西干线",
+      "color": "#1f9d6b",
+      "level": 0,
+      "stopInstanceIds": [
+        "ST-LX-G",
+        "ST-CBQ-G",
+        "ST-DQ-G"
+      ]
+    }
+  ],
+  "ticketProducts": [
+    {
+      "id": "JT-LX-B12-BT1",
+      "name": "联票·12路⇄中央桥高架快线（立交西）",
+      "routePair": [
+        "B12",
+        "BT1"
+      ],
+      "nameGroupId": "NG-LX",
+      "arrivalStationId": "ST-LX-E",
+      "boardingStationId": "ST-LX-G",
+      "authorizedArrivalSide": "north",
+      "redeemGateId": "G-LX-G-N",
+      "validMinutes": 120
+    },
+    {
+      "id": "JT-CBQ-B12-BT1",
+      "name": "联票·12路⇄中央桥高架快线（中央桥）",
+      "routePair": [
+        "B12",
+        "BT1"
+      ],
+      "nameGroupId": "NG-CBQ",
+      "arrivalStationId": "ST-CBQ-E",
+      "boardingStationId": "ST-CBQ-G",
+      "authorizedArrivalSide": "north",
+      "redeemGateId": "G-CBQ-G-N",
+      "validMinutes": 120
+    },
+    {
+      "id": "JT-DQ-B12-BT1",
+      "name": "联票·12路⇄中央桥高架快线（东桥）",
+      "routePair": [
+        "B12",
+        "BT1"
+      ],
+      "nameGroupId": "NG-DQ",
+      "arrivalStationId": "ST-DQ-E",
+      "boardingStationId": "ST-DQ-G",
+      "authorizedArrivalSide": "north",
+      "redeemGateId": "G-DQ-G-N",
+      "validMinutes": 120
+    }
+  ],
+  "gates": [
+    {
+      "id": "G-CBQ-E-N",
+      "stationId": "ST-CBQ-E",
+      "name": "高架中央桥站·北口闸机",
+      "side": "north",
+      "level": 9,
+      "x": 70,
+      "y": 6,
+      "z": 9,
+      "role": "exit",
+      "direction": "out",
+      "operational": true,
+      "ticketRedeem": false,
+      "surveyStatus": "gate-survey-20261207",
+      "sourceRef": "SURVEY-CBQ-GATE-20261207"
+    },
+    {
+      "id": "G-CBQ-E-S",
+      "stationId": "ST-CBQ-E",
+      "name": "高架中央桥站·南口闸机",
+      "side": "south",
+      "level": 9,
+      "x": 70,
+      "y": -6,
+      "z": 9,
+      "role": "exit",
+      "direction": "out",
+      "operational": true,
+      "ticketRedeem": false,
+      "surveyStatus": "gate-survey-20261207",
+      "sourceRef": "SURVEY-CBQ-GATE-20261207"
+    },
+    {
+      "id": "G-CBQ-G-N",
+      "stationId": "ST-CBQ-G",
+      "name": "地面中央桥站·北侧联票兑现闸口",
+      "side": "north",
+      "level": 0,
+      "x": 70,
+      "y": 13.5,
+      "z": 0,
+      "role": "redeem",
+      "direction": "in",
+      "operational": true,
+      "ticketRedeem": true,
+      "servesRouteIds": [
+        "B12"
+      ],
+      "surveyStatus": "gate-survey-20261207",
+      "sourceRef": "BS-01 北侧站台 / SURVEY-CBQ-GATE-20261207"
+    },
+    {
+      "id": "G-CBQ-G-S",
+      "stationId": "ST-CBQ-G",
+      "name": "地面中央桥站·南入口闸口（接天桥南台/地铁方向）",
+      "side": "south",
+      "level": 0,
+      "x": 70,
+      "y": -31.5,
+      "z": 0,
+      "role": "entry",
+      "direction": "in",
+      "operational": true,
+      "ticketRedeem": false,
+      "servesRouteIds": [],
+      "surveyStatus": "gate-survey-20261207",
+      "sourceRef": "P-ST2-B / P-METRO 方向"
+    }
+  ],
+  "walkNodes": [
+    {
+      "id": "P-BUS-01",
+      "name": "中央桥地面站站台",
+      "x": 70,
+      "y": 12,
+      "z": 0,
+      "sourceRef": "busNetwork.pedNodes:P-BUS-01"
+    },
+    {
+      "id": "P-ST-B",
+      "name": "跨层楼梯下口（北）",
+      "x": 70,
+      "y": 16,
+      "z": 0,
+      "sourceRef": "busNetwork.pedNodes:P-ST-B"
+    },
+    {
+      "id": "P-PB-N",
+      "name": "人行天桥北台",
+      "x": 70,
+      "y": 26,
+      "z": 5.4,
+      "sourceRef": "busNetwork.pedNodes:P-PB-N"
+    },
+    {
+      "id": "P-PB-S",
+      "name": "人行天桥南台",
+      "x": 70,
+      "y": -26,
+      "z": 5.4,
+      "sourceRef": "busNetwork.pedNodes:P-PB-S"
+    },
+    {
+      "id": "P-ST2-B",
+      "name": "南侧楼梯下口",
+      "x": 70,
+      "y": -30,
+      "z": 0,
+      "sourceRef": "busNetwork.pedNodes:P-ST2-B"
+    },
+    {
+      "id": "P-METRO",
+      "name": "地铁中央桥站2号口",
+      "x": 98,
+      "y": -34,
+      "z": 0,
+      "sourceRef": "busNetwork.pedNodes:P-METRO"
+    }
+  ],
+  "gateLinks": [
+    {
+      "id": "GL-CBQ-EV-N",
+      "type": "stair",
+      "name": "高架北口闸→天桥北台跨层扶梯",
+      "from": "G-CBQ-E-N",
+      "to": "P-PB-N",
+      "directed": false,
+      "verified": true,
+      "operational": true,
+      "steps": 36,
+      "crossLevel": true,
+      "surveyId": "SURVEY-CBQ-GATE-20261207",
+      "points": [
+        [
+          70,
+          6
+        ],
+        [
+          70,
+          12
+        ],
+        [
+          70,
+          19
+        ],
+        [
+          70,
+          26
+        ]
+      ],
+      "levels": [
+        9,
+        7.8,
+        6.4,
+        5.4
+      ],
+      "label": "新增实测跨层扶梯（9m→5.4m）"
+    },
+    {
+      "id": "STAIR-01",
+      "type": "stair",
+      "name": "公交站跨层楼梯（源件照录）",
+      "from": "P-ST-B",
+      "to": "P-PB-N",
+      "directed": false,
+      "verified": true,
+      "operational": true,
+      "steps": 30,
+      "crossLevel": true,
+      "points": [
+        [
+          70,
+          16
+        ],
+        [
+          70,
+          20
+        ],
+        [
+          70,
+          26
+        ]
+      ],
+      "levels": [
+        0,
+        2.7,
+        5.4
+      ],
+      "sourceRef": "busNetwork.pedEdges:STAIR-01",
+      "label": "公交站跨层楼梯（0m→5.4m，30级）"
+    },
+    {
+      "id": "PED-W1",
+      "type": "walk",
+      "name": "地面站台→楼梯下口步行边（源件照录）",
+      "from": "P-BUS-01",
+      "to": "P-ST-B",
+      "directed": false,
+      "verified": true,
+      "operational": true,
+      "points": [
+        [
+          70,
+          12
+        ],
+        [
+          70,
+          16
+        ]
+      ],
+      "levels": [
+        0,
+        0
+      ],
+      "sourceRef": "busNetwork.pedEdges:PED-W1"
+    },
+    {
+      "id": "GL-CBQ-GN",
+      "type": "walk",
+      "name": "地面站台→北侧联票兑现闸（闸前接驳）",
+      "from": "P-BUS-01",
+      "to": "G-CBQ-G-N",
+      "directed": false,
+      "verified": true,
+      "operational": true,
+      "surveyId": "SURVEY-CBQ-GATE-20261207",
+      "points": [
+        [
+          70,
+          12
+        ],
+        [
+          70,
+          13.5
+        ]
+      ],
+      "levels": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "GL-CBQ-EV-S",
+      "type": "stair",
+      "name": "高架南口闸→天桥南台跨层扶梯",
+      "from": "G-CBQ-E-S",
+      "to": "P-PB-S",
+      "directed": false,
+      "verified": true,
+      "operational": true,
+      "steps": 36,
+      "crossLevel": true,
+      "surveyId": "SURVEY-CBQ-GATE-20261207",
+      "points": [
+        [
+          70,
+          -6
+        ],
+        [
+          70,
+          -12
+        ],
+        [
+          70,
+          -19
+        ],
+        [
+          70,
+          -26
+        ]
+      ],
+      "levels": [
+        9,
+        7.8,
+        6.4,
+        5.4
+      ]
+    },
+    {
+      "id": "PED-OB",
+      "type": "overpass",
+      "name": "中央桥人行天桥（源件照录）",
+      "from": "P-PB-N",
+      "to": "P-PB-S",
+      "directed": false,
+      "verified": true,
+      "operational": true,
+      "points": [
+        [
+          70,
+          26
+        ],
+        [
+          70,
+          0
+        ],
+        [
+          70,
+          -26
+        ]
+      ],
+      "levels": [
+        5.4,
+        5.4,
+        5.4
+      ],
+      "sourceRef": "busNetwork.pedEdges:PED-OB"
+    },
+    {
+      "id": "STAIR-02",
+      "type": "stair",
+      "name": "南侧楼梯（源件照录）",
+      "from": "P-PB-S",
+      "to": "P-ST2-B",
+      "directed": false,
+      "verified": true,
+      "operational": true,
+      "steps": 30,
+      "points": [
+        [
+          70,
+          -26
+        ],
+        [
+          70,
+          -28
+        ],
+        [
+          70,
+          -30
+        ]
+      ],
+      "levels": [
+        5.4,
+        2.7,
+        0
+      ],
+      "sourceRef": "busNetwork.pedEdges:STAIR-02"
+    },
+    {
+      "id": "GL-CBQ-GS",
+      "type": "walk",
+      "name": "南侧楼梯下口→南入口闸",
+      "from": "P-ST2-B",
+      "to": "G-CBQ-G-S",
+      "directed": false,
+      "verified": true,
+      "operational": true,
+      "surveyId": "SURVEY-CBQ-GATE-20261207",
+      "points": [
+        [
+          70,
+          -30
+        ],
+        [
+          70,
+          -31.5
+        ]
+      ],
+      "levels": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "PED-E2",
+      "type": "walk",
+      "name": "南侧楼梯下口→地铁2号口（源件照录）",
+      "from": "P-ST2-B",
+      "to": "P-METRO",
+      "directed": false,
+      "verified": true,
+      "operational": true,
+      "points": [
+        [
+          70,
+          -30
+        ],
+        [
+          84,
+          -32
+        ],
+        [
+          98,
+          -34
+        ]
+      ],
+      "levels": [
+        0,
+        0,
+        0
+      ],
+      "sourceRef": "busNetwork.pedEdges:PED-E2"
+    }
+  ],
+  "sourceCrossChecks": [
+    {
+      "id": "X-BS01",
+      "kind": "busStop",
+      "ref": "BS-01",
+      "toleranceM": 0.01,
+      "expect": {
+        "name": "中央桥公交站",
+        "x": 70,
+        "y": 12,
+        "side": "north",
+        "routes": [
+          "B12"
+        ]
+      }
+    },
+    {
+      "id": "X-PBUS01",
+      "kind": "pedNode",
+      "ref": "P-BUS-01",
+      "toleranceM": 0.01,
+      "expect": {
+        "x": 70,
+        "y": 12,
+        "z": 0
+      }
+    },
+    {
+      "id": "X-PSTB",
+      "kind": "pedNode",
+      "ref": "P-ST-B",
+      "toleranceM": 0.01,
+      "expect": {
+        "x": 70,
+        "y": 16,
+        "z": 0
+      }
+    },
+    {
+      "id": "X-PPBN",
+      "kind": "pedNode",
+      "ref": "P-PB-N",
+      "toleranceM": 0.01,
+      "expect": {
+        "x": 70,
+        "y": 26,
+        "z": 5.4
+      }
+    },
+    {
+      "id": "X-PPBS",
+      "kind": "pedNode",
+      "ref": "P-PB-S",
+      "toleranceM": 0.01,
+      "expect": {
+        "x": 70,
+        "y": -26,
+        "z": 5.4
+      }
+    },
+    {
+      "id": "X-PST2",
+      "kind": "pedNode",
+      "ref": "P-ST2-B",
+      "toleranceM": 0.01,
+      "expect": {
+        "x": 70,
+        "y": -30,
+        "z": 0
+      }
+    },
+    {
+      "id": "X-STAIR01",
+      "kind": "pedEdge",
+      "ref": "STAIR-01",
+      "expect": {
+        "from": "P-ST-B",
+        "to": "P-PB-N",
+        "levels": [
+          0,
+          2.7,
+          5.4
+        ],
+        "steps": 30
+      }
+    },
+    {
+      "id": "X-PEDW1",
+      "kind": "pedEdge",
+      "ref": "PED-W1",
+      "expect": {
+        "from": "P-BUS-01",
+        "to": "P-ST-B"
+      }
+    },
+    {
+      "id": "X-PEDOB",
+      "kind": "pedEdge",
+      "ref": "PED-OB",
+      "expect": {
+        "from": "P-PB-N",
+        "to": "P-PB-S"
+      }
+    },
+    {
+      "id": "X-STAIR02",
+      "kind": "pedEdge",
+      "ref": "STAIR-02",
+      "expect": {
+        "from": "P-PB-S",
+        "to": "P-ST2-B",
+        "levels": [
+          5.4,
+          2.7,
+          0
+        ],
+        "steps": 30
+      }
+    },
+    {
+      "id": "X-EMAIN",
+      "kind": "road",
+      "ref": "E-MAIN",
+      "toleranceM": 0.5,
+      "expect": {
+        "elevation": 9,
+        "pointNear": [
+          70,
+          0
+        ]
+      }
+    }
+  ]
+}

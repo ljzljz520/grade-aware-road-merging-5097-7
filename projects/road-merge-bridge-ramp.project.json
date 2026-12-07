@@ -1140,7 +1140,7 @@
   "mergeRecords": [
     {
       "id": "MR-WEST",
-      "at": "2026-12-07T00:20:44.839Z",
+      "at": "2026-12-07T01:53:10.546Z",
       "centerlineRoadId": "CL-WEST",
       "sourceRoadIds": [
         "SPLIT-W-N",
@@ -2449,7 +2449,7 @@
     "altRampAdded": true,
     "merged": true
   },
-  "exportedAt": "2026-12-07T00:20:44.841Z",
+  "exportedAt": "2026-12-07T01:53:10.549Z",
   "verification": {
     "passengerOk": true,
     "maintenanceOk": true,

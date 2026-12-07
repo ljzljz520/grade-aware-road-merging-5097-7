@@ -1,0 +1,63 @@
+{
+  "schema": "transfer-artifact-manifest/1",
+  "builtAt": "2026-12-07T01:53:10.593Z",
+  "builtAtCn": "2026-12-07 09:53:10 (Asia/Shanghai)",
+  "root": ".",
+  "files": [
+    {
+      "path": "projects/transfers/inputs/station-name-same.input.json",
+      "sha256": "8a3089db3f5bb97d95f71aab8939327db26e031adeea37a9be9208002701d8c7",
+      "bytes": 8856
+    },
+    {
+      "path": "projects/transfers/inputs/gate-connected.input.json",
+      "sha256": "87acff7d69545b499c9902373f8222a255dfb3988b854c3e6717afb21c8bb116",
+      "bytes": 14299
+    },
+    {
+      "path": "projects/road-merge-bridge-ramp.project.json",
+      "sha256": "deadd3899328fdb63f2cf5dbc0be9d2bb74fa469bef0405b9ad609ebfa8299a2",
+      "bytes": 54157
+    },
+    {
+      "path": "src/core/sample.js",
+      "sha256": "04c07ee8a3756452bc4ef40daf7d154f7e236d07fbcaa76f7f2b47e9356bc963",
+      "bytes": 11705
+    },
+    {
+      "path": "src/core/transfer.js",
+      "sha256": "2f477c887948ed99e9f00067e5fa072094d059340166487745fa101d54cc4ee7",
+      "bytes": 24904
+    },
+    {
+      "path": "src/core/paper-sheet.js",
+      "sha256": "3162869ed2cee7a7f57428b92ce1703a74a90bd7455eb52ef17804ef859a242e",
+      "bytes": 12462
+    },
+    {
+      "path": "projects/transfers/paper/name-same-paper-sheet.svg",
+      "sha256": "273bcc5700becee9718e6917b4f8d399a0fdf84e63ae21af1b3dc210e558e544",
+      "bytes": 20885
+    },
+    {
+      "path": "projects/transfers/tickets/redeemable-transfer-ticket.json",
+      "sha256": "55676bc20627345b6796cb7e44583f37f651c02e7c487d2aad2077e011145449",
+      "bytes": 4180
+    },
+    {
+      "path": "projects/transfers/tickets/transfer-ticket-batch.json",
+      "sha256": "757ba2d70a43e8156d372a4acb81d818ae6fd460faea1c7997260c77a3bc53f3",
+      "bytes": 6669
+    },
+    {
+      "path": "projects/transfers/evidence/gate-connected.evidence.json",
+      "sha256": "f9221d6e41802ce0660d6fc1ae8de7163e89c3538d9b0de39daad0abe6ebcecb",
+      "bytes": 15679
+    },
+    {
+      "path": "projects/transfers/evidence/gate-connected.evidence.md",
+      "sha256": "38ea5412f1ce33ded7b72a86f60db6cb6b55aee662c52ac3e71118cbca5a60ec",
+      "bytes": 6677
+    }
+  ]
+}

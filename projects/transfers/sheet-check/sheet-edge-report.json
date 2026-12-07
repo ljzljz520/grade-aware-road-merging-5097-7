@@ -1,0 +1,305 @@
+{
+  "schema": "sheet-edge-recheck/1",
+  "handoffCompletedAt": "2026-12-07T01:53:20.133Z",
+  "clean": {
+    "ok": true,
+    "joins": [
+      {
+        "id": "SJ-SEAM-BUS-N",
+        "name": "北公交走廊跨图幅接边",
+        "key": "bus-north-corridor@seam-x=0",
+        "sheetA": "SHEET-W",
+        "sheetB": "SHEET-E",
+        "a": {
+          "featureId": "SF-BN-W",
+          "x": 0,
+          "y": 12,
+          "z": 0
+        },
+        "b": {
+          "featureId": "SF-BN-E",
+          "x": 0,
+          "y": 12,
+          "z": 0
+        },
+        "deltaM": 0,
+        "zDeltaM": 0,
+        "canonical": {
+          "x": 0,
+          "y": 12,
+          "z": 0
+        },
+        "canonDeltaA": 0,
+        "canonDeltaB": 0,
+        "toleranceM": 1,
+        "ok": true
+      },
+      {
+        "id": "SJ-SEAM-DECK",
+        "name": "高架主线走廊跨图幅接边",
+        "key": "elevated-deck-corridor@seam-x=0",
+        "sheetA": "SHEET-W",
+        "sheetB": "SHEET-E",
+        "a": {
+          "featureId": "SF-DECK-W",
+          "x": 0,
+          "y": 0,
+          "z": 9
+        },
+        "b": {
+          "featureId": "SF-DECK-E",
+          "x": 0,
+          "y": 0,
+          "z": 9
+        },
+        "deltaM": 0,
+        "zDeltaM": 0,
+        "canonical": {
+          "x": 0,
+          "y": 0,
+          "z": 9
+        },
+        "canonDeltaA": 0,
+        "canonDeltaB": 0,
+        "toleranceM": 1,
+        "ok": true
+      },
+      {
+        "id": "SJ-SEAM-SOUTH-WALK",
+        "name": "南步行走廊跨图幅接边",
+        "key": "south-walk-corridor@seam-x=0",
+        "sheetA": "SHEET-W",
+        "sheetB": "SHEET-E",
+        "a": {
+          "featureId": "SF-SW-W",
+          "x": 0,
+          "y": -30,
+          "z": 0
+        },
+        "b": {
+          "featureId": "SF-SW-E",
+          "x": 0,
+          "y": -30,
+          "z": 0
+        },
+        "deltaM": 0,
+        "zDeltaM": 0,
+        "canonical": {
+          "x": 0,
+          "y": -30,
+          "z": 0
+        },
+        "canonDeltaA": 0,
+        "canonDeltaB": 0,
+        "toleranceM": 1,
+        "ok": true
+      }
+    ],
+    "checkedAt": "2026-12-07T01:53:20.133Z"
+  },
+  "mutation": {
+    "featureId": "SF-BN-E",
+    "before": {
+      "x": 0,
+      "y": 12,
+      "z": 0
+    },
+    "after": {
+      "x": 12,
+      "y": 0,
+      "z": 0
+    }
+  },
+  "afterReopen": {
+    "ok": false,
+    "joins": [
+      {
+        "id": "SJ-SEAM-BUS-N",
+        "name": "北公交走廊跨图幅接边",
+        "key": "bus-north-corridor@seam-x=0",
+        "sheetA": "SHEET-W",
+        "sheetB": "SHEET-E",
+        "a": {
+          "featureId": "SF-BN-W",
+          "x": 0,
+          "y": 12,
+          "z": 0
+        },
+        "b": {
+          "featureId": "SF-BN-E",
+          "x": 12,
+          "y": 0,
+          "z": 0
+        },
+        "deltaM": 16.970563,
+        "zDeltaM": 0,
+        "canonical": {
+          "x": 0,
+          "y": 12,
+          "z": 0
+        },
+        "canonDeltaA": 0,
+        "canonDeltaB": 16.970563,
+        "toleranceM": 1,
+        "ok": false
+      },
+      {
+        "id": "SJ-SEAM-DECK",
+        "name": "高架主线走廊跨图幅接边",
+        "key": "elevated-deck-corridor@seam-x=0",
+        "sheetA": "SHEET-W",
+        "sheetB": "SHEET-E",
+        "a": {
+          "featureId": "SF-DECK-W",
+          "x": 0,
+          "y": 0,
+          "z": 9
+        },
+        "b": {
+          "featureId": "SF-DECK-E",
+          "x": 0,
+          "y": 0,
+          "z": 9
+        },
+        "deltaM": 0,
+        "zDeltaM": 0,
+        "canonical": {
+          "x": 0,
+          "y": 0,
+          "z": 9
+        },
+        "canonDeltaA": 0,
+        "canonDeltaB": 0,
+        "toleranceM": 1,
+        "ok": true
+      },
+      {
+        "id": "SJ-SEAM-SOUTH-WALK",
+        "name": "南步行走廊跨图幅接边",
+        "key": "south-walk-corridor@seam-x=0",
+        "sheetA": "SHEET-W",
+        "sheetB": "SHEET-E",
+        "a": {
+          "featureId": "SF-SW-W",
+          "x": 0,
+          "y": -30,
+          "z": 0
+        },
+        "b": {
+          "featureId": "SF-SW-E",
+          "x": 0,
+          "y": -30,
+          "z": 0
+        },
+        "deltaM": 0,
+        "zDeltaM": 0,
+        "canonical": {
+          "x": 0,
+          "y": -30,
+          "z": 0
+        },
+        "canonDeltaA": 0,
+        "canonDeltaB": 0,
+        "toleranceM": 1,
+        "ok": true
+      }
+    ],
+    "checkedAt": "2026-12-07T01:53:20.133Z"
+  },
+  "repair": {
+    "ok": true,
+    "joins": [
+      {
+        "id": "SJ-SEAM-BUS-N",
+        "name": "北公交走廊跨图幅接边",
+        "key": "bus-north-corridor@seam-x=0",
+        "sheetA": "SHEET-W",
+        "sheetB": "SHEET-E",
+        "a": {
+          "featureId": "SF-BN-W",
+          "x": 0,
+          "y": 12,
+          "z": 0
+        },
+        "b": {
+          "featureId": "SF-BN-E",
+          "x": 0,
+          "y": 12,
+          "z": 0
+        },
+        "deltaM": 0,
+        "zDeltaM": 0,
+        "canonical": {
+          "x": 0,
+          "y": 12,
+          "z": 0
+        },
+        "canonDeltaA": 0,
+        "canonDeltaB": 0,
+        "toleranceM": 1,
+        "ok": true
+      },
+      {
+        "id": "SJ-SEAM-DECK",
+        "name": "高架主线走廊跨图幅接边",
+        "key": "elevated-deck-corridor@seam-x=0",
+        "sheetA": "SHEET-W",
+        "sheetB": "SHEET-E",
+        "a": {
+          "featureId": "SF-DECK-W",
+          "x": 0,
+          "y": 0,
+          "z": 9
+        },
+        "b": {
+          "featureId": "SF-DECK-E",
+          "x": 0,
+          "y": 0,
+          "z": 9
+        },
+        "deltaM": 0,
+        "zDeltaM": 0,
+        "canonical": {
+          "x": 0,
+          "y": 0,
+          "z": 9
+        },
+        "canonDeltaA": 0,
+        "canonDeltaB": 0,
+        "toleranceM": 1,
+        "ok": true
+      },
+      {
+        "id": "SJ-SEAM-SOUTH-WALK",
+        "name": "南步行走廊跨图幅接边",
+        "key": "south-walk-corridor@seam-x=0",
+        "sheetA": "SHEET-W",
+        "sheetB": "SHEET-E",
+        "a": {
+          "featureId": "SF-SW-W",
+          "x": 0,
+          "y": -30,
+          "z": 0
+        },
+        "b": {
+          "featureId": "SF-SW-E",
+          "x": 0,
+          "y": -30,
+          "z": 0
+        },
+        "deltaM": 0,
+        "zDeltaM": 0,
+        "canonical": {
+          "x": 0,
+          "y": -30,
+          "z": 0
+        },
+        "canonDeltaA": 0,
+        "canonDeltaB": 0,
+        "toleranceM": 1,
+        "ok": true
+      }
+    ],
+    "checkedAt": "2026-12-07T01:53:20.133Z"
+  }
+}

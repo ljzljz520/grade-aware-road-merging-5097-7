@@ -1,0 +1,165 @@
+{
+  "schema": "joint-transfer-ticket/1",
+  "id": "JT-CBQ-B12-BT1-G-CBQ-G-N",
+  "couponNo": "LQ-CBQ-B12-BT1",
+  "kind": "joint-bus-transfer-coupon",
+  "productId": "JT-CBQ-B12-BT1",
+  "productName": "联票·12路⇄中央桥高架快线（中央桥）",
+  "routes": [
+    "B12",
+    "BT1"
+  ],
+  "stationName": "中央桥站",
+  "nameGroupId": "NG-CBQ",
+  "retrieval": {
+    "groupedByName": true,
+    "heuristic": "finite-gate-pair",
+    "candidateId": "CAND-JT-CBQ-B12-BT1-G-CBQ-E-N-G-CBQ-G-N"
+  },
+  "arrival": {
+    "stationId": "ST-CBQ-E",
+    "stationName": "中央桥站",
+    "layer": "elevated",
+    "gateId": "G-CBQ-E-N",
+    "gateName": "高架中央桥站·北口闸机",
+    "side": "north",
+    "direction": "out",
+    "position": {
+      "x": 70,
+      "y": 6,
+      "z": 9
+    }
+  },
+  "redeem": {
+    "gateId": "G-CBQ-G-N",
+    "gateName": "地面中央桥站·北侧联票兑现闸口",
+    "side": "north",
+    "direction": "in",
+    "position": {
+      "x": 70,
+      "y": 13.5,
+      "z": 0
+    },
+    "redemption": "联票换乘券在该闸口核销兑现（目标线路进站闸机）"
+  },
+  "walkPath": {
+    "nodeIds": [
+      "G-CBQ-E-N",
+      "P-PB-N",
+      "P-ST-B",
+      "P-BUS-01",
+      "G-CBQ-G-N"
+    ],
+    "edgeIds": [
+      "GL-CBQ-EV-N",
+      "STAIR-01",
+      "PED-W1",
+      "GL-CBQ-GN"
+    ],
+    "lengthM": 35.5,
+    "nodes": [
+      {
+        "id": "G-CBQ-E-N",
+        "name": "高架中央桥站·北口闸机",
+        "x": 70,
+        "y": 6,
+        "z": 9,
+        "kind": "gate"
+      },
+      {
+        "id": "P-PB-N",
+        "name": "人行天桥北台",
+        "x": 70,
+        "y": 26,
+        "z": 5.4,
+        "kind": "walk"
+      },
+      {
+        "id": "P-ST-B",
+        "name": "跨层楼梯下口（北）",
+        "x": 70,
+        "y": 16,
+        "z": 0,
+        "kind": "walk"
+      },
+      {
+        "id": "P-BUS-01",
+        "name": "中央桥地面站站台",
+        "x": 70,
+        "y": 12,
+        "z": 0,
+        "kind": "walk"
+      },
+      {
+        "id": "G-CBQ-G-N",
+        "name": "地面中央桥站·北侧联票兑现闸口",
+        "x": 70,
+        "y": 13.5,
+        "z": 0,
+        "kind": "gate"
+      }
+    ]
+  },
+  "adjudication": [
+    {
+      "code": "NAME_MATCH",
+      "pass": true,
+      "detail": "中央桥站（elevated z=9） ↔ 中央桥站（ground z=0）｜站名组 NG-CBQ"
+    },
+    {
+      "code": "TICKET_COVERS",
+      "pass": true,
+      "detail": "联票产品 JT-CBQ-B12-BT1《联票·12路⇄中央桥高架快线（中央桥）》覆盖 B12 ⇄ BT1"
+    },
+    {
+      "code": "GATE_PRESENT",
+      "pass": true,
+      "detail": "到达闸口 G-CBQ-E-N《高架中央桥站·北口闸机》侧=north 方向=out z=9"
+    },
+    {
+      "code": "REDEEM_GATE_PRESENT",
+      "pass": true,
+      "detail": "兑现闸口 G-CBQ-G-N《地面中央桥站·北侧联票兑现闸口》侧=north 方向=in z=0｜联票核销=是"
+    },
+    {
+      "code": "GATE_OPERATIONAL",
+      "pass": true,
+      "detail": "到达闸口运营状态：运营"
+    },
+    {
+      "code": "GATE_OPERATIONAL",
+      "pass": true,
+      "detail": "兑现闸口运营状态：运营"
+    },
+    {
+      "code": "SIDE_DIRECTION",
+      "pass": true,
+      "detail": "联票授权到达入口侧=north，实际到达闸口侧=north（一致）；到达闸方向 out（须可出站）✓；兑现闸方向 in（须可进站核销）✓"
+    },
+    {
+      "code": "GATE_CONNECTED",
+      "pass": true,
+      "detail": "有向闸口步行图存在真连通链：G-CBQ-E-N → P-PB-N → P-ST-B → P-BUS-01 → G-CBQ-G-N（GL-CBQ-EV-N,STAIR-01,PED-W1,GL-CBQ-GN，约 35.5m）"
+    }
+  ],
+  "sourceRefs": [
+    {
+      "id": "SRC-ROAD-PROJECT",
+      "path": "projects/road-merge-bridge-ramp.project.json",
+      "kind": "source-project"
+    },
+    {
+      "id": "SRC-CORE-VERIFY",
+      "path": "src/core/verify.js",
+      "kind": "source-verifier"
+    },
+    {
+      "id": "SRC-GATE-SURVEY",
+      "path": "projects/transfers/inputs/gate-connected.input.json",
+      "kind": "gate-survey"
+    }
+  ],
+  "validMinutes": 120,
+  "redeemable": true,
+  "printedAt": "2026-12-07T01:53:10.612Z"
+}
