@@ -1,0 +1,2460 @@
+{
+  "schema": "road-merge-project/1",
+  "id": "road-merge-bridge-ramp",
+  "name": "双线桥接匝道 · 道路并线样例工程",
+  "coordinateUnit": "m",
+  "createdAt": "2026-12-06T01:00:00.000Z",
+  "rules": {
+    "candidateMinGapM": 16,
+    "centerlineMaxGapM": 13,
+    "centerlineMeanGapM": 11,
+    "meanNearestGapM": 10,
+    "elevationGapMaxM": 1,
+    "bearingMaxDeg": 24,
+    "lengthRatioMin": 0.6,
+    "pickToleranceM": 6,
+    "overlapScaleMeterPerPixel": 2.2
+  },
+  "nodes": [
+    {
+      "id": "J-G-W",
+      "name": "地面主干路西端",
+      "x": -360,
+      "y": 0,
+      "z": 0,
+      "type": "road-end",
+      "connects": [
+        "G-MAIN"
+      ]
+    },
+    {
+      "id": "J-GX",
+      "name": "学府路交叉口",
+      "x": -240,
+      "y": 0,
+      "z": 0,
+      "type": "intersection",
+      "connects": [
+        "G-MAIN",
+        "G-CROSS"
+      ]
+    },
+    {
+      "id": "J-BH-G",
+      "name": "桥头地面节点",
+      "x": -200,
+      "y": 0,
+      "z": 0,
+      "type": "bridgehead",
+      "connects": [
+        "G-MAIN",
+        "SPLIT-W-N",
+        "SPLIT-W-S"
+      ]
+    },
+    {
+      "id": "J-G-E",
+      "name": "地面主干路东端",
+      "x": 360,
+      "y": 0,
+      "z": 0,
+      "type": "road-end",
+      "connects": [
+        "G-MAIN"
+      ]
+    },
+    {
+      "id": "J-BH-EW",
+      "name": "高架西桥头",
+      "x": -200,
+      "y": 0,
+      "z": 9,
+      "type": "bridgehead",
+      "connects": [
+        "E-MAIN"
+      ]
+    },
+    {
+      "id": "J-ER-NW",
+      "name": "高架西匝道分流点",
+      "x": -120,
+      "y": 0,
+      "z": 9,
+      "type": "ramp-terminal",
+      "connects": [
+        "E-MAIN",
+        "R-NW"
+      ]
+    },
+    {
+      "id": "J-BH-EE",
+      "name": "高架东端",
+      "x": 300,
+      "y": 0,
+      "z": 9,
+      "type": "road-end",
+      "connects": [
+        "E-MAIN"
+      ]
+    },
+    {
+      "id": "J-X-S",
+      "name": "学府路南端",
+      "x": -240,
+      "y": -260,
+      "z": 0,
+      "type": "road-end",
+      "connects": [
+        "G-CROSS"
+      ]
+    },
+    {
+      "id": "J-CX-S",
+      "name": "南分道与学府路交口",
+      "x": -240,
+      "y": -4,
+      "z": 0,
+      "type": "intersection",
+      "connects": [
+        "G-CROSS",
+        "SPLIT-W-S"
+      ]
+    },
+    {
+      "id": "J-CX-N",
+      "name": "北分道与学府路交口",
+      "x": -240,
+      "y": 4,
+      "z": 0,
+      "type": "intersection",
+      "connects": [
+        "G-CROSS",
+        "SPLIT-W-N"
+      ]
+    },
+    {
+      "id": "J-GR-NW",
+      "name": "NW匝道落地端",
+      "x": -240,
+      "y": 96,
+      "z": 0,
+      "type": "ramp-terminal",
+      "connects": [
+        "R-NW",
+        "G-CROSS"
+      ]
+    },
+    {
+      "id": "J-X-N",
+      "name": "学府路北端",
+      "x": -240,
+      "y": 260,
+      "z": 0,
+      "type": "road-end",
+      "connects": [
+        "G-CROSS"
+      ]
+    },
+    {
+      "id": "J-WN-TIP",
+      "name": "北分道西端",
+      "x": -340,
+      "y": 6,
+      "z": 0,
+      "type": "road-end",
+      "connects": [
+        "SPLIT-W-N"
+      ]
+    },
+    {
+      "id": "J-EX-WN",
+      "name": "北分道出口保留点",
+      "x": -272,
+      "y": 6,
+      "z": 0,
+      "type": "exit",
+      "connects": [
+        "SPLIT-W-N"
+      ]
+    },
+    {
+      "id": "J-ALT-N",
+      "name": "北分道异标高匝道接入点",
+      "x": -250,
+      "y": 5.2,
+      "z": 0,
+      "type": "ramp-terminal",
+      "connects": [
+        "SPLIT-W-N",
+        "R-ALT"
+      ]
+    },
+    {
+      "id": "J-WS-TIP",
+      "name": "南分道西端",
+      "x": -340,
+      "y": -6,
+      "z": 0,
+      "type": "road-end",
+      "connects": [
+        "SPLIT-W-S"
+      ]
+    },
+    {
+      "id": "J-EX-WS",
+      "name": "南分道出口保留点",
+      "x": -272,
+      "y": -6,
+      "z": 0,
+      "type": "exit",
+      "connects": [
+        "SPLIT-W-S"
+      ]
+    },
+    {
+      "id": "J-ALT-S",
+      "name": "南分道异标高匝道接入点",
+      "x": -250,
+      "y": -5.2,
+      "z": 0,
+      "type": "ramp-terminal",
+      "connects": [
+        "SPLIT-W-S",
+        "R-ALT"
+      ]
+    }
+  ],
+  "roads": [
+    {
+      "id": "G-MAIN",
+      "name": "地面主干路（中央桥段）",
+      "kind": "ground",
+      "roadClass": "arterial",
+      "elevation": 0,
+      "width": 15,
+      "maintainId": "M-RD-G01",
+      "assetType": "road",
+      "points": [
+        [
+          -360,
+          0
+        ],
+        [
+          -240,
+          0
+        ],
+        [
+          -200,
+          0
+        ],
+        [
+          -160,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          160,
+          0
+        ],
+        [
+          360,
+          0
+        ]
+      ],
+      "nodeIds": [
+        "J-G-W",
+        "J-GX",
+        "J-BH-G",
+        null,
+        null,
+        null,
+        "J-G-E"
+      ]
+    },
+    {
+      "id": "E-MAIN",
+      "name": "中央桥高架主线（桥面）",
+      "kind": "deck",
+      "roadClass": "expressway",
+      "elevation": 9,
+      "width": 17,
+      "maintainId": "M-BRG-E01",
+      "assetType": "bridge-deck",
+      "structure": "连续梁桥 · 双向六车道",
+      "points": [
+        [
+          -200,
+          0
+        ],
+        [
+          -120,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          120,
+          0
+        ],
+        [
+          200,
+          0
+        ],
+        [
+          300,
+          0
+        ]
+      ],
+      "nodeIds": [
+        "J-BH-EW",
+        "J-ER-NW",
+        null,
+        null,
+        null,
+        "J-BH-EE"
+      ]
+    },
+    {
+      "id": "G-CROSS",
+      "name": "学府路（地面次干路）",
+      "kind": "ground",
+      "roadClass": "collector",
+      "elevation": 0,
+      "width": 10,
+      "maintainId": "M-RD-XF02",
+      "assetType": "road",
+      "points": [
+        [
+          -240,
+          -260
+        ],
+        [
+          -240,
+          -60
+        ],
+        [
+          -240,
+          -4
+        ],
+        [
+          -240,
+          0
+        ],
+        [
+          -240,
+          4
+        ],
+        [
+          -240,
+          96
+        ],
+        [
+          -240,
+          260
+        ]
+      ],
+      "nodeIds": [
+        "J-X-S",
+        null,
+        "J-CX-S",
+        "J-GX",
+        "J-CX-N",
+        "J-GR-NW",
+        "J-X-N"
+      ]
+    },
+    {
+      "id": "R-NW",
+      "name": "NW双线桥接匝道",
+      "kind": "ramp",
+      "roadClass": "ramp",
+      "elevation": 4.5,
+      "width": 9,
+      "maintainId": "M-RMP-NW07",
+      "assetType": "bridge-ramp",
+      "bridgeRamp": true,
+      "piers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "points": [
+        [
+          -120,
+          0
+        ],
+        [
+          -146,
+          10
+        ],
+        [
+          -176,
+          28
+        ],
+        [
+          -206,
+          52
+        ],
+        [
+          -228,
+          76
+        ],
+        [
+          -240,
+          96
+        ]
+      ],
+      "levels": [
+        9,
+        7.6,
+        5.6,
+        3.6,
+        1.8,
+        0
+      ],
+      "nodeIds": [
+        "J-ER-NW",
+        null,
+        null,
+        null,
+        null,
+        "J-GR-NW"
+      ]
+    },
+    {
+      "id": "SPLIT-W-N",
+      "name": "桥头北分道",
+      "kind": "ground",
+      "roadClass": "arterial",
+      "elevation": 0,
+      "width": 7,
+      "maintainId": "M-RD-SPN03",
+      "assetType": "road",
+      "splitOf": "J-BH-G",
+      "mergeGroup": "WEST",
+      "centerlineId": "CL-WEST",
+      "centerlineName": "西桥头分道示意中心线",
+      "points": [
+        [
+          -340,
+          6
+        ],
+        [
+          -300,
+          6
+        ],
+        [
+          -272,
+          6
+        ],
+        [
+          -250,
+          5.2
+        ],
+        [
+          -240,
+          4
+        ],
+        [
+          -200,
+          0
+        ]
+      ],
+      "nodeIds": [
+        "J-WN-TIP",
+        null,
+        "J-EX-WN",
+        "J-ALT-N",
+        "J-CX-N",
+        "J-BH-G"
+      ]
+    },
+    {
+      "id": "SPLIT-W-S",
+      "name": "桥头南分道",
+      "kind": "ground",
+      "roadClass": "arterial",
+      "elevation": 0,
+      "width": 7,
+      "maintainId": "M-RD-SPS04",
+      "assetType": "road",
+      "splitOf": "J-BH-G",
+      "mergeGroup": "WEST",
+      "centerlineId": "CL-WEST",
+      "centerlineName": "西桥头分道示意中心线",
+      "points": [
+        [
+          -340,
+          -6
+        ],
+        [
+          -300,
+          -6
+        ],
+        [
+          -272,
+          -6
+        ],
+        [
+          -250,
+          -5.2
+        ],
+        [
+          -240,
+          -4
+        ],
+        [
+          -200,
+          0
+        ]
+      ],
+      "nodeIds": [
+        "J-WS-TIP",
+        null,
+        "J-EX-WS",
+        "J-ALT-S",
+        "J-CX-S",
+        "J-BH-G"
+      ]
+    },
+    {
+      "id": "CL-WEST",
+      "name": "西桥头分道示意中心线",
+      "kind": "centerline",
+      "roadClass": "centerline",
+      "elevation": 0,
+      "width": 0,
+      "mergedFrom": [
+        "SPLIT-W-N",
+        "SPLIT-W-S"
+      ],
+      "mergeRecordId": "MR-WEST",
+      "points": [
+        [
+          -340,
+          0
+        ],
+        [
+          -300,
+          0
+        ],
+        [
+          -272,
+          0
+        ],
+        [
+          -250,
+          0
+        ],
+        [
+          -240,
+          0
+        ],
+        [
+          -200,
+          0
+        ]
+      ],
+      "nodeIds": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "preservedNodeIds": [
+        "J-WN-TIP",
+        "J-EX-WN",
+        "J-ALT-N",
+        "J-CX-N",
+        "J-BH-G",
+        "J-WS-TIP",
+        "J-EX-WS",
+        "J-ALT-S",
+        "J-CX-S"
+      ]
+    },
+    {
+      "id": "R-ALT",
+      "name": "分道间异标高连接匝道（z=4.5）",
+      "kind": "ramp",
+      "roadClass": "ramp",
+      "elevation": 4.5,
+      "width": 8,
+      "maintainId": "M-RMP-ALT11",
+      "assetType": "bridge-ramp",
+      "bridgeRamp": true,
+      "piers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "altElevation": true,
+      "points": [
+        [
+          -250,
+          -5.2
+        ],
+        [
+          -282,
+          -16
+        ],
+        [
+          -318,
+          -15
+        ],
+        [
+          -336,
+          0
+        ],
+        [
+          -318,
+          15
+        ],
+        [
+          -282,
+          16
+        ],
+        [
+          -250,
+          5.2
+        ]
+      ],
+      "levels": [
+        0,
+        2.2,
+        4.2,
+        4.5,
+        4.2,
+        2.2,
+        0
+      ],
+      "nodeIds": [
+        "J-ALT-S",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "J-ALT-N"
+      ]
+    }
+  ],
+  "transferLinks": [
+    {
+      "id": "TL-BH",
+      "a": "J-BH-EW",
+      "b": "J-BH-G",
+      "type": "bridgehead-transition",
+      "label": "西桥头接地过渡（同投影不同标高，拓扑转接而非几何并线）"
+    }
+  ],
+  "exitMarkers": [
+    {
+      "id": "EX-01",
+      "label": "高架西出口（接NW匝道）",
+      "kind": "exit",
+      "nodeId": "J-ER-NW",
+      "roadId": "E-MAIN"
+    },
+    {
+      "id": "EX-02",
+      "label": "NW匝道落地口（接学府路）",
+      "kind": "exit",
+      "nodeId": "J-GR-NW",
+      "roadId": "R-NW"
+    },
+    {
+      "id": "EX-03",
+      "label": "北分道出口保留标记",
+      "kind": "exit",
+      "nodeId": "J-EX-WN",
+      "roadId": "SPLIT-W-N"
+    },
+    {
+      "id": "EX-04",
+      "label": "南分道出口保留标记",
+      "kind": "exit",
+      "nodeId": "J-EX-WS",
+      "roadId": "SPLIT-W-S"
+    },
+    {
+      "id": "EX-05",
+      "label": "北分道→异标高匝道 接入标记",
+      "kind": "entrance",
+      "nodeId": "J-ALT-N",
+      "roadId": "SPLIT-W-N",
+      "linkedRampId": "R-ALT"
+    },
+    {
+      "id": "EX-06",
+      "label": "南分道←异标高匝道 出口标记",
+      "kind": "exit",
+      "nodeId": "J-ALT-S",
+      "roadId": "SPLIT-W-S",
+      "linkedRampId": "R-ALT"
+    }
+  ],
+  "busNetwork": {
+    "busStops": [
+      {
+        "id": "BS-01",
+        "name": "中央桥公交站",
+        "x": 70,
+        "y": 12,
+        "roadId": "G-MAIN",
+        "side": "north",
+        "pedNodeId": "P-BUS-01",
+        "routes": [
+          "B12"
+        ]
+      },
+      {
+        "id": "BS-02",
+        "name": "立交西站",
+        "x": -120,
+        "y": 12,
+        "roadId": "G-MAIN",
+        "side": "north",
+        "pedNodeId": "P-BUS-02",
+        "routes": [
+          "B12"
+        ]
+      },
+      {
+        "id": "BS-03",
+        "name": "学府路口站",
+        "x": -214,
+        "y": 12,
+        "roadId": "G-MAIN",
+        "side": "north",
+        "pedNodeId": "P-BUS-03",
+        "routes": [
+          "B12",
+          "B88"
+        ]
+      },
+      {
+        "id": "BS-04",
+        "name": "东桥站",
+        "x": 220,
+        "y": 12,
+        "roadId": "G-MAIN",
+        "side": "north",
+        "pedNodeId": "P-BUS-04",
+        "routes": [
+          "B12"
+        ]
+      },
+      {
+        "id": "BS-XN",
+        "name": "学府北路站",
+        "x": -240,
+        "y": 60,
+        "roadId": "G-CROSS",
+        "side": "west",
+        "pedNodeId": "P-BUS-XN",
+        "routes": [
+          "B88"
+        ]
+      },
+      {
+        "id": "BS-XS",
+        "name": "学府南路站",
+        "x": -240,
+        "y": -60,
+        "roadId": "G-CROSS",
+        "side": "west",
+        "pedNodeId": "P-BUS-XS",
+        "routes": [
+          "B88"
+        ]
+      }
+    ],
+    "busRoutes": [
+      {
+        "id": "B12",
+        "name": "12路 东西干线",
+        "stopIds": [
+          "BS-03",
+          "BS-02",
+          "BS-01",
+          "BS-04"
+        ],
+        "color": "#1f9d6b"
+      },
+      {
+        "id": "B88",
+        "name": "88路 学府支线",
+        "stopIds": [
+          "BS-XS",
+          "BS-XN",
+          "BS-03"
+        ],
+        "color": "#8e44ad"
+      }
+    ],
+    "pedNodes": [
+      {
+        "id": "P-BUS-01",
+        "name": "中央桥站站台",
+        "x": 70,
+        "y": 12,
+        "z": 0
+      },
+      {
+        "id": "P-BUS-02",
+        "name": "立交西站站台",
+        "x": -120,
+        "y": 12,
+        "z": 0
+      },
+      {
+        "id": "P-BUS-03",
+        "name": "学府路口站站台",
+        "x": -214,
+        "y": 12,
+        "z": 0
+      },
+      {
+        "id": "P-BUS-04",
+        "name": "东桥站站台",
+        "x": 220,
+        "y": 12,
+        "z": 0
+      },
+      {
+        "id": "P-BUS-XN",
+        "name": "学府北路站站台",
+        "x": -240,
+        "y": 60,
+        "z": 0
+      },
+      {
+        "id": "P-BUS-XS",
+        "name": "学府南路站站台",
+        "x": -240,
+        "y": -60,
+        "z": 0
+      },
+      {
+        "id": "P-ST-B",
+        "name": "跨层楼梯下口",
+        "x": 70,
+        "y": 16,
+        "z": 0
+      },
+      {
+        "id": "P-PB-N",
+        "name": "人行天桥北台",
+        "x": 70,
+        "y": 26,
+        "z": 5.4
+      },
+      {
+        "id": "P-PB-S",
+        "name": "人行天桥南台",
+        "x": 70,
+        "y": -26,
+        "z": 5.4
+      },
+      {
+        "id": "P-ST2-B",
+        "name": "南侧楼梯下口",
+        "x": 70,
+        "y": -30,
+        "z": 0
+      },
+      {
+        "id": "P-METRO",
+        "name": "地铁中央桥站2号口",
+        "x": 98,
+        "y": -34,
+        "z": 0
+      },
+      {
+        "id": "P-GX",
+        "name": "学府路口步行节点",
+        "x": -240,
+        "y": 12,
+        "z": 0
+      }
+    ],
+    "pedEdges": [
+      {
+        "id": "PED-W-N1",
+        "type": "walk",
+        "from": "P-BUS-03",
+        "to": "P-BUS-02",
+        "points": [
+          [
+            -214,
+            12
+          ],
+          [
+            -120,
+            12
+          ]
+        ],
+        "levels": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "PED-W-N2",
+        "type": "walk",
+        "from": "P-BUS-02",
+        "to": "P-BUS-01",
+        "points": [
+          [
+            -120,
+            12
+          ],
+          [
+            70,
+            12
+          ]
+        ],
+        "levels": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "PED-W-N3",
+        "type": "walk",
+        "from": "P-BUS-01",
+        "to": "P-BUS-04",
+        "points": [
+          [
+            70,
+            12
+          ],
+          [
+            220,
+            12
+          ]
+        ],
+        "levels": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "PED-W1",
+        "type": "walk",
+        "from": "P-BUS-01",
+        "to": "P-ST-B",
+        "points": [
+          [
+            70,
+            12
+          ],
+          [
+            70,
+            16
+          ]
+        ],
+        "levels": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "STAIR-01",
+        "type": "stair",
+        "crossLevel": true,
+        "steps": 30,
+        "name": "公交站跨层楼梯（0m→5.4m）",
+        "from": "P-ST-B",
+        "to": "P-PB-N",
+        "points": [
+          [
+            70,
+            16
+          ],
+          [
+            70,
+            20
+          ],
+          [
+            70,
+            26
+          ]
+        ],
+        "levels": [
+          0,
+          2.7,
+          5.4
+        ]
+      },
+      {
+        "id": "PED-OB",
+        "type": "overpass",
+        "name": "中央桥人行天桥",
+        "from": "P-PB-N",
+        "to": "P-PB-S",
+        "points": [
+          [
+            70,
+            26
+          ],
+          [
+            70,
+            0
+          ],
+          [
+            70,
+            -26
+          ]
+        ],
+        "levels": [
+          5.4,
+          5.4,
+          5.4
+        ]
+      },
+      {
+        "id": "STAIR-02",
+        "type": "stair",
+        "steps": 30,
+        "from": "P-PB-S",
+        "to": "P-ST2-B",
+        "points": [
+          [
+            70,
+            -26
+          ],
+          [
+            70,
+            -28
+          ],
+          [
+            70,
+            -30
+          ]
+        ],
+        "levels": [
+          5.4,
+          2.7,
+          0
+        ]
+      },
+      {
+        "id": "PED-E2",
+        "type": "walk",
+        "from": "P-ST2-B",
+        "to": "P-METRO",
+        "points": [
+          [
+            70,
+            -30
+          ],
+          [
+            84,
+            -32
+          ],
+          [
+            98,
+            -34
+          ]
+        ],
+        "levels": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "PED-W-X1",
+        "type": "walk",
+        "from": "P-BUS-XS",
+        "to": "P-GX",
+        "points": [
+          [
+            -240,
+            -60
+          ],
+          [
+            -240,
+            12
+          ]
+        ],
+        "levels": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "PED-W-X2",
+        "type": "walk",
+        "from": "P-GX",
+        "to": "P-BUS-XN",
+        "points": [
+          [
+            -240,
+            12
+          ],
+          [
+            -240,
+            60
+          ]
+        ],
+        "levels": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "PED-W-GX",
+        "type": "walk",
+        "from": "P-GX",
+        "to": "P-BUS-03",
+        "points": [
+          [
+            -240,
+            12
+          ],
+          [
+            -214,
+            12
+          ]
+        ],
+        "levels": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "mergeRecords": [
+    {
+      "id": "MR-WEST",
+      "at": "2026-12-07T00:20:44.839Z",
+      "centerlineRoadId": "CL-WEST",
+      "sourceRoadIds": [
+        "SPLIT-W-N",
+        "SPLIT-W-S"
+      ],
+      "outcome": "MERGE_CENTERLINE",
+      "metrics": {
+        "orientation": "same",
+        "minGap": 0,
+        "maxCorrespondGap": 12,
+        "meanCorrespondGap": 9.274362,
+        "meanNearestGap": 9.262374,
+        "maxNearestGap": 12,
+        "lengthA": 140.285786,
+        "lengthB": 140.285786,
+        "lengthRatio": 1,
+        "bearingDiffDeg": 4.908063
+      },
+      "gates": [
+        {
+          "code": "GAP_MAX",
+          "pass": true
+        },
+        {
+          "code": "GAP_MEAN",
+          "pass": true
+        },
+        {
+          "code": "NEAREST_MEAN",
+          "pass": true
+        },
+        {
+          "code": "BEARING",
+          "pass": true
+        },
+        {
+          "code": "LENGTH_RATIO",
+          "pass": true
+        },
+        {
+          "code": "ELEVATION",
+          "pass": true
+        },
+        {
+          "code": "CLASS",
+          "pass": true
+        },
+        {
+          "code": "CONNECTOR_ROLE",
+          "pass": true
+        }
+      ],
+      "centerlinePoints": [
+        [
+          -340,
+          0
+        ],
+        [
+          -300,
+          0
+        ],
+        [
+          -272,
+          0
+        ],
+        [
+          -250,
+          0
+        ],
+        [
+          -240,
+          0
+        ],
+        [
+          -200,
+          0
+        ]
+      ],
+      "preservedNodeIds": [
+        "J-WN-TIP",
+        "J-EX-WN",
+        "J-ALT-N",
+        "J-CX-N",
+        "J-BH-G",
+        "J-WS-TIP",
+        "J-EX-WS",
+        "J-ALT-S",
+        "J-CX-S"
+      ],
+      "retainedMarkerIds": [
+        "EX-03",
+        "EX-04",
+        "EX-05",
+        "EX-06"
+      ],
+      "note": "路口与出入口节点、出口保留标记均保留；源道路记录不删除，等级与交汇关系可逆查。"
+    }
+  ],
+  "decisionLog": [
+    {
+      "pair": [
+        "G-MAIN",
+        "E-MAIN"
+      ],
+      "outcome": "TOPOLOGICAL_JUNCTION",
+      "verdict": "几何相近但存在转接点/共享节点：按拓扑合流保留交汇关系，不做中心线合并",
+      "metrics": {
+        "orientation": "same",
+        "minGap": 0,
+        "maxCorrespondGap": 160,
+        "meanCorrespondGap": 67.782258,
+        "meanNearestGap": 11.602823,
+        "maxNearestGap": 160,
+        "lengthA": 720,
+        "lengthB": 500,
+        "lengthRatio": 0.694444,
+        "bearingDiffDeg": 0
+      },
+      "elevGap": 9,
+      "elevContact": "transfer-link",
+      "blocked": [
+        "GAP_MAX",
+        "GAP_MEAN",
+        "NEAREST_MEAN",
+        "ELEVATION",
+        "CLASS"
+      ],
+      "sharedNodes": [],
+      "transferLinks": [
+        "TL-BH"
+      ],
+      "gates": [
+        {
+          "code": "GAP_MAX",
+          "pass": false,
+          "detail": "对应最大间距 160m ≤ 13m"
+        },
+        {
+          "code": "GAP_MEAN",
+          "pass": false,
+          "detail": "对应平均间距 67.782258m ≤ 11m"
+        },
+        {
+          "code": "NEAREST_MEAN",
+          "pass": false,
+          "detail": "双向最近平均 11.602823m ≤ 10m"
+        },
+        {
+          "code": "BEARING",
+          "pass": true,
+          "detail": "走向夹角 0° ≤ 24°"
+        },
+        {
+          "code": "LENGTH_RATIO",
+          "pass": true,
+          "detail": "长度比 0.694444 ≥ 0.6"
+        },
+        {
+          "code": "ELEVATION",
+          "pass": false,
+          "detail": "接触标高差 9m（transfer-link；代表标高差 9m）≤ 1m"
+        },
+        {
+          "code": "CLASS",
+          "pass": false,
+          "detail": "等级 arterial(主干路) vs expressway(快速路)"
+        },
+        {
+          "code": "CONNECTOR_ROLE",
+          "pass": true,
+          "detail": "匝道/连接道不并入主线示意中心线"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "G-MAIN",
+        "G-CROSS"
+      ],
+      "outcome": "TOPOLOGICAL_JUNCTION",
+      "verdict": "几何相近但存在转接点/共享节点：按拓扑合流保留交汇关系，不做中心线合并",
+      "metrics": {
+        "orientation": "reversed",
+        "minGap": 0,
+        "maxCorrespondGap": 653.911309,
+        "meanCorrespondGap": 319.862434,
+        "meanNearestGap": 198.709677,
+        "maxNearestGap": 600,
+        "lengthA": 720,
+        "lengthB": 520,
+        "lengthRatio": 0.722222,
+        "bearingDiffDeg": 90
+      },
+      "elevGap": 0,
+      "elevContact": "shared-node",
+      "blocked": [
+        "GAP_MAX",
+        "GAP_MEAN",
+        "NEAREST_MEAN",
+        "BEARING",
+        "CLASS"
+      ],
+      "sharedNodes": [
+        "J-GX"
+      ],
+      "transferLinks": [],
+      "gates": [
+        {
+          "code": "GAP_MAX",
+          "pass": false,
+          "detail": "对应最大间距 653.911309m ≤ 13m"
+        },
+        {
+          "code": "GAP_MEAN",
+          "pass": false,
+          "detail": "对应平均间距 319.862434m ≤ 11m"
+        },
+        {
+          "code": "NEAREST_MEAN",
+          "pass": false,
+          "detail": "双向最近平均 198.709677m ≤ 10m"
+        },
+        {
+          "code": "BEARING",
+          "pass": false,
+          "detail": "走向夹角 90° ≤ 24°"
+        },
+        {
+          "code": "LENGTH_RATIO",
+          "pass": true,
+          "detail": "长度比 0.722222 ≥ 0.6"
+        },
+        {
+          "code": "ELEVATION",
+          "pass": true,
+          "detail": "接触标高差 0m（shared-node；代表标高差 0m）≤ 1m"
+        },
+        {
+          "code": "CLASS",
+          "pass": false,
+          "detail": "等级 arterial(主干路) vs collector(次干路)"
+        },
+        {
+          "code": "CONNECTOR_ROLE",
+          "pass": true,
+          "detail": "匝道/连接道不并入主线示意中心线"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "G-MAIN",
+        "R-NW"
+      ],
+      "outcome": "PROJECTION_OVERLAP_SEPARATE",
+      "verdict": "二维投影重合但无转接点：按标高/等级裁决分离，各自独立成图",
+      "metrics": {
+        "orientation": "reversed",
+        "minGap": 0,
+        "maxCorrespondGap": 480,
+        "meanCorrespondGap": 227.058261,
+        "meanNearestGap": 113.789591,
+        "maxNearestGap": 480,
+        "lengthA": 720,
+        "lengthB": 157.142682,
+        "lengthRatio": 0.218254,
+        "bearingDiffDeg": 38.659808
+      },
+      "elevGap": 4.5,
+      "elevContact": "representative",
+      "blocked": [
+        "GAP_MAX",
+        "GAP_MEAN",
+        "NEAREST_MEAN",
+        "BEARING",
+        "LENGTH_RATIO",
+        "ELEVATION",
+        "CLASS",
+        "CONNECTOR_ROLE"
+      ],
+      "sharedNodes": [],
+      "transferLinks": [],
+      "gates": [
+        {
+          "code": "GAP_MAX",
+          "pass": false,
+          "detail": "对应最大间距 480m ≤ 13m"
+        },
+        {
+          "code": "GAP_MEAN",
+          "pass": false,
+          "detail": "对应平均间距 227.058261m ≤ 11m"
+        },
+        {
+          "code": "NEAREST_MEAN",
+          "pass": false,
+          "detail": "双向最近平均 113.789591m ≤ 10m"
+        },
+        {
+          "code": "BEARING",
+          "pass": false,
+          "detail": "走向夹角 38.659808° ≤ 24°"
+        },
+        {
+          "code": "LENGTH_RATIO",
+          "pass": false,
+          "detail": "长度比 0.218254 ≥ 0.6"
+        },
+        {
+          "code": "ELEVATION",
+          "pass": false,
+          "detail": "接触标高差 4.5m（representative；代表标高差 4.5m）≤ 1m"
+        },
+        {
+          "code": "CLASS",
+          "pass": false,
+          "detail": "等级 arterial(主干路) vs ramp(匝道)"
+        },
+        {
+          "code": "CONNECTOR_ROLE",
+          "pass": false,
+          "detail": "匝道/连接道不并入主线示意中心线"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "G-MAIN",
+        "SPLIT-W-N"
+      ],
+      "outcome": "TOPOLOGICAL_JUNCTION",
+      "verdict": "几何相近但存在转接点/共享节点：按拓扑合流保留交汇关系，不做中心线合并",
+      "metrics": {
+        "orientation": "same",
+        "minGap": 0,
+        "maxCorrespondGap": 560,
+        "meanCorrespondGap": 271.538658,
+        "meanNearestGap": 112.997395,
+        "maxNearestGap": 560,
+        "lengthA": 720,
+        "lengthB": 140.285786,
+        "lengthRatio": 0.194841,
+        "bearingDiffDeg": 2.454032
+      },
+      "elevGap": 0,
+      "elevContact": "shared-node",
+      "blocked": [
+        "GAP_MAX",
+        "GAP_MEAN",
+        "NEAREST_MEAN",
+        "LENGTH_RATIO"
+      ],
+      "sharedNodes": [
+        "J-BH-G"
+      ],
+      "transferLinks": [],
+      "gates": [
+        {
+          "code": "GAP_MAX",
+          "pass": false,
+          "detail": "对应最大间距 560m ≤ 13m"
+        },
+        {
+          "code": "GAP_MEAN",
+          "pass": false,
+          "detail": "对应平均间距 271.538658m ≤ 11m"
+        },
+        {
+          "code": "NEAREST_MEAN",
+          "pass": false,
+          "detail": "双向最近平均 112.997395m ≤ 10m"
+        },
+        {
+          "code": "BEARING",
+          "pass": true,
+          "detail": "走向夹角 2.454032° ≤ 24°"
+        },
+        {
+          "code": "LENGTH_RATIO",
+          "pass": false,
+          "detail": "长度比 0.194841 ≥ 0.6"
+        },
+        {
+          "code": "ELEVATION",
+          "pass": true,
+          "detail": "接触标高差 0m（shared-node；代表标高差 0m）≤ 1m"
+        },
+        {
+          "code": "CLASS",
+          "pass": true,
+          "detail": "等级 arterial(主干路) vs arterial(主干路)"
+        },
+        {
+          "code": "CONNECTOR_ROLE",
+          "pass": true,
+          "detail": "匝道/连接道不并入主线示意中心线"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "G-MAIN",
+        "SPLIT-W-S"
+      ],
+      "outcome": "TOPOLOGICAL_JUNCTION",
+      "verdict": "几何相近但存在转接点/共享节点：按拓扑合流保留交汇关系，不做中心线合并",
+      "metrics": {
+        "orientation": "same",
+        "minGap": 0,
+        "maxCorrespondGap": 560,
+        "meanCorrespondGap": 271.538658,
+        "meanNearestGap": 112.997395,
+        "maxNearestGap": 560,
+        "lengthA": 720,
+        "lengthB": 140.285786,
+        "lengthRatio": 0.194841,
+        "bearingDiffDeg": 2.454032
+      },
+      "elevGap": 0,
+      "elevContact": "shared-node",
+      "blocked": [
+        "GAP_MAX",
+        "GAP_MEAN",
+        "NEAREST_MEAN",
+        "LENGTH_RATIO"
+      ],
+      "sharedNodes": [
+        "J-BH-G"
+      ],
+      "transferLinks": [],
+      "gates": [
+        {
+          "code": "GAP_MAX",
+          "pass": false,
+          "detail": "对应最大间距 560m ≤ 13m"
+        },
+        {
+          "code": "GAP_MEAN",
+          "pass": false,
+          "detail": "对应平均间距 271.538658m ≤ 11m"
+        },
+        {
+          "code": "NEAREST_MEAN",
+          "pass": false,
+          "detail": "双向最近平均 112.997395m ≤ 10m"
+        },
+        {
+          "code": "BEARING",
+          "pass": true,
+          "detail": "走向夹角 2.454032° ≤ 24°"
+        },
+        {
+          "code": "LENGTH_RATIO",
+          "pass": false,
+          "detail": "长度比 0.194841 ≥ 0.6"
+        },
+        {
+          "code": "ELEVATION",
+          "pass": true,
+          "detail": "接触标高差 0m（shared-node；代表标高差 0m）≤ 1m"
+        },
+        {
+          "code": "CLASS",
+          "pass": true,
+          "detail": "等级 arterial(主干路) vs arterial(主干路)"
+        },
+        {
+          "code": "CONNECTOR_ROLE",
+          "pass": true,
+          "detail": "匝道/连接道不并入主线示意中心线"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "G-MAIN",
+        "R-ALT"
+      ],
+      "outcome": "PROJECTION_OVERLAP_SEPARATE",
+      "verdict": "二维投影重合但无转接点：按标高/等级裁决分离，各自独立成图",
+      "metrics": {
+        "orientation": "same",
+        "minGap": 0,
+        "maxCorrespondGap": 610.022164,
+        "meanCorrespondGap": 310.455243,
+        "meanNearestGap": 136.795367,
+        "maxNearestGap": 610.022164,
+        "lengthA": 720,
+        "lengthB": 186.435995,
+        "lengthRatio": 0.258939,
+        "bearingDiffDeg": 90
+      },
+      "elevGap": 4.5,
+      "elevContact": "representative",
+      "blocked": [
+        "GAP_MAX",
+        "GAP_MEAN",
+        "NEAREST_MEAN",
+        "BEARING",
+        "LENGTH_RATIO",
+        "ELEVATION",
+        "CLASS",
+        "CONNECTOR_ROLE"
+      ],
+      "sharedNodes": [],
+      "transferLinks": [],
+      "gates": [
+        {
+          "code": "GAP_MAX",
+          "pass": false,
+          "detail": "对应最大间距 610.022164m ≤ 13m"
+        },
+        {
+          "code": "GAP_MEAN",
+          "pass": false,
+          "detail": "对应平均间距 310.455243m ≤ 11m"
+        },
+        {
+          "code": "NEAREST_MEAN",
+          "pass": false,
+          "detail": "双向最近平均 136.795367m ≤ 10m"
+        },
+        {
+          "code": "BEARING",
+          "pass": false,
+          "detail": "走向夹角 90° ≤ 24°"
+        },
+        {
+          "code": "LENGTH_RATIO",
+          "pass": false,
+          "detail": "长度比 0.258939 ≥ 0.6"
+        },
+        {
+          "code": "ELEVATION",
+          "pass": false,
+          "detail": "接触标高差 4.5m（representative；代表标高差 4.5m）≤ 1m"
+        },
+        {
+          "code": "CLASS",
+          "pass": false,
+          "detail": "等级 arterial(主干路) vs ramp(匝道)"
+        },
+        {
+          "code": "CONNECTOR_ROLE",
+          "pass": false,
+          "detail": "匝道/连接道不并入主线示意中心线"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "E-MAIN",
+        "R-NW"
+      ],
+      "outcome": "TOPOLOGICAL_JUNCTION",
+      "verdict": "几何相近但存在转接点/共享节点：按拓扑合流保留交汇关系，不做中心线合并",
+      "metrics": {
+        "orientation": "reversed",
+        "minGap": 0,
+        "maxCorrespondGap": 420,
+        "meanCorrespondGap": 246.610747,
+        "meanNearestGap": 111.663174,
+        "maxNearestGap": 420,
+        "lengthA": 500,
+        "lengthB": 157.142682,
+        "lengthRatio": 0.314285,
+        "bearingDiffDeg": 38.659808
+      },
+      "elevGap": 0,
+      "elevContact": "shared-node",
+      "blocked": [
+        "GAP_MAX",
+        "GAP_MEAN",
+        "NEAREST_MEAN",
+        "BEARING",
+        "LENGTH_RATIO",
+        "CLASS",
+        "CONNECTOR_ROLE"
+      ],
+      "sharedNodes": [
+        "J-ER-NW"
+      ],
+      "transferLinks": [],
+      "gates": [
+        {
+          "code": "GAP_MAX",
+          "pass": false,
+          "detail": "对应最大间距 420m ≤ 13m"
+        },
+        {
+          "code": "GAP_MEAN",
+          "pass": false,
+          "detail": "对应平均间距 246.610747m ≤ 11m"
+        },
+        {
+          "code": "NEAREST_MEAN",
+          "pass": false,
+          "detail": "双向最近平均 111.663174m ≤ 10m"
+        },
+        {
+          "code": "BEARING",
+          "pass": false,
+          "detail": "走向夹角 38.659808° ≤ 24°"
+        },
+        {
+          "code": "LENGTH_RATIO",
+          "pass": false,
+          "detail": "长度比 0.314285 ≥ 0.6"
+        },
+        {
+          "code": "ELEVATION",
+          "pass": true,
+          "detail": "接触标高差 0m（shared-node；代表标高差 4.5m）≤ 1m"
+        },
+        {
+          "code": "CLASS",
+          "pass": false,
+          "detail": "等级 expressway(快速路) vs ramp(匝道)"
+        },
+        {
+          "code": "CONNECTOR_ROLE",
+          "pass": false,
+          "detail": "匝道/连接道不并入主线示意中心线"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "E-MAIN",
+        "SPLIT-W-N"
+      ],
+      "outcome": "TOPOLOGICAL_JUNCTION",
+      "verdict": "几何相近但存在转接点/共享节点：按拓扑合流保留交汇关系，不做中心线合并",
+      "metrics": {
+        "orientation": "reversed",
+        "minGap": 0,
+        "maxCorrespondGap": 640.028124,
+        "meanCorrespondGap": 319.954554,
+        "meanNearestGap": 160.042795,
+        "maxNearestGap": 500,
+        "lengthA": 500,
+        "lengthB": 140.285786,
+        "lengthRatio": 0.280572,
+        "bearingDiffDeg": 2.454032
+      },
+      "elevGap": 9,
+      "elevContact": "transfer-link",
+      "blocked": [
+        "GAP_MAX",
+        "GAP_MEAN",
+        "NEAREST_MEAN",
+        "LENGTH_RATIO",
+        "ELEVATION",
+        "CLASS"
+      ],
+      "sharedNodes": [],
+      "transferLinks": [
+        "TL-BH"
+      ],
+      "gates": [
+        {
+          "code": "GAP_MAX",
+          "pass": false,
+          "detail": "对应最大间距 640.028124m ≤ 13m"
+        },
+        {
+          "code": "GAP_MEAN",
+          "pass": false,
+          "detail": "对应平均间距 319.954554m ≤ 11m"
+        },
+        {
+          "code": "NEAREST_MEAN",
+          "pass": false,
+          "detail": "双向最近平均 160.042795m ≤ 10m"
+        },
+        {
+          "code": "BEARING",
+          "pass": true,
+          "detail": "走向夹角 2.454032° ≤ 24°"
+        },
+        {
+          "code": "LENGTH_RATIO",
+          "pass": false,
+          "detail": "长度比 0.280572 ≥ 0.6"
+        },
+        {
+          "code": "ELEVATION",
+          "pass": false,
+          "detail": "接触标高差 9m（transfer-link；代表标高差 9m）≤ 1m"
+        },
+        {
+          "code": "CLASS",
+          "pass": false,
+          "detail": "等级 expressway(快速路) vs arterial(主干路)"
+        },
+        {
+          "code": "CONNECTOR_ROLE",
+          "pass": true,
+          "detail": "匝道/连接道不并入主线示意中心线"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "E-MAIN",
+        "SPLIT-W-S"
+      ],
+      "outcome": "TOPOLOGICAL_JUNCTION",
+      "verdict": "几何相近但存在转接点/共享节点：按拓扑合流保留交汇关系，不做中心线合并",
+      "metrics": {
+        "orientation": "reversed",
+        "minGap": 0,
+        "maxCorrespondGap": 640.028124,
+        "meanCorrespondGap": 319.954554,
+        "meanNearestGap": 160.042795,
+        "maxNearestGap": 500,
+        "lengthA": 500,
+        "lengthB": 140.285786,
+        "lengthRatio": 0.280572,
+        "bearingDiffDeg": 2.454032
+      },
+      "elevGap": 9,
+      "elevContact": "transfer-link",
+      "blocked": [
+        "GAP_MAX",
+        "GAP_MEAN",
+        "NEAREST_MEAN",
+        "LENGTH_RATIO",
+        "ELEVATION",
+        "CLASS"
+      ],
+      "sharedNodes": [],
+      "transferLinks": [
+        "TL-BH"
+      ],
+      "gates": [
+        {
+          "code": "GAP_MAX",
+          "pass": false,
+          "detail": "对应最大间距 640.028124m ≤ 13m"
+        },
+        {
+          "code": "GAP_MEAN",
+          "pass": false,
+          "detail": "对应平均间距 319.954554m ≤ 11m"
+        },
+        {
+          "code": "NEAREST_MEAN",
+          "pass": false,
+          "detail": "双向最近平均 160.042795m ≤ 10m"
+        },
+        {
+          "code": "BEARING",
+          "pass": true,
+          "detail": "走向夹角 2.454032° ≤ 24°"
+        },
+        {
+          "code": "LENGTH_RATIO",
+          "pass": false,
+          "detail": "长度比 0.280572 ≥ 0.6"
+        },
+        {
+          "code": "ELEVATION",
+          "pass": false,
+          "detail": "接触标高差 9m（transfer-link；代表标高差 9m）≤ 1m"
+        },
+        {
+          "code": "CLASS",
+          "pass": false,
+          "detail": "等级 expressway(快速路) vs arterial(主干路)"
+        },
+        {
+          "code": "CONNECTOR_ROLE",
+          "pass": true,
+          "detail": "匝道/连接道不并入主线示意中心线"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "G-CROSS",
+        "R-NW"
+      ],
+      "outcome": "TOPOLOGICAL_JUNCTION",
+      "verdict": "几何相近但存在转接点/共享节点：按拓扑合流保留交汇关系，不做中心线合并",
+      "metrics": {
+        "orientation": "same",
+        "minGap": 0,
+        "maxCorrespondGap": 286.356421,
+        "meanCorrespondGap": 129.816793,
+        "meanNearestGap": 87.002438,
+        "maxNearestGap": 285.747347,
+        "lengthA": 520,
+        "lengthB": 157.142682,
+        "lengthRatio": 0.302197,
+        "bearingDiffDeg": 51.340192
+      },
+      "elevGap": 0,
+      "elevContact": "shared-node",
+      "blocked": [
+        "GAP_MAX",
+        "GAP_MEAN",
+        "NEAREST_MEAN",
+        "BEARING",
+        "LENGTH_RATIO",
+        "CLASS",
+        "CONNECTOR_ROLE"
+      ],
+      "sharedNodes": [
+        "J-GR-NW"
+      ],
+      "transferLinks": [],
+      "gates": [
+        {
+          "code": "GAP_MAX",
+          "pass": false,
+          "detail": "对应最大间距 286.356421m ≤ 13m"
+        },
+        {
+          "code": "GAP_MEAN",
+          "pass": false,
+          "detail": "对应平均间距 129.816793m ≤ 11m"
+        },
+        {
+          "code": "NEAREST_MEAN",
+          "pass": false,
+          "detail": "双向最近平均 87.002438m ≤ 10m"
+        },
+        {
+          "code": "BEARING",
+          "pass": false,
+          "detail": "走向夹角 51.340192° ≤ 24°"
+        },
+        {
+          "code": "LENGTH_RATIO",
+          "pass": false,
+          "detail": "长度比 0.302197 ≥ 0.6"
+        },
+        {
+          "code": "ELEVATION",
+          "pass": true,
+          "detail": "接触标高差 0m（shared-node；代表标高差 4.5m）≤ 1m"
+        },
+        {
+          "code": "CLASS",
+          "pass": false,
+          "detail": "等级 collector(次干路) vs ramp(匝道)"
+        },
+        {
+          "code": "CONNECTOR_ROLE",
+          "pass": false,
+          "detail": "匝道/连接道不并入主线示意中心线"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "G-CROSS",
+        "SPLIT-W-N"
+      ],
+      "outcome": "TOPOLOGICAL_JUNCTION",
+      "verdict": "几何相近但存在转接点/共享节点：按拓扑合流保留交汇关系，不做中心线合并",
+      "metrics": {
+        "orientation": "reversed",
+        "minGap": 0,
+        "maxCorrespondGap": 272.976189,
+        "meanCorrespondGap": 143.260671,
+        "meanNearestGap": 87.897213,
+        "maxNearestGap": 262.689818,
+        "lengthA": 520,
+        "lengthB": 140.285786,
+        "lengthRatio": 0.26978,
+        "bearingDiffDeg": 87.545968
+      },
+      "elevGap": 0,
+      "elevContact": "shared-node",
+      "blocked": [
+        "GAP_MAX",
+        "GAP_MEAN",
+        "NEAREST_MEAN",
+        "BEARING",
+        "LENGTH_RATIO",
+        "CLASS"
+      ],
+      "sharedNodes": [
+        "J-CX-N"
+      ],
+      "transferLinks": [],
+      "gates": [
+        {
+          "code": "GAP_MAX",
+          "pass": false,
+          "detail": "对应最大间距 272.976189m ≤ 13m"
+        },
+        {
+          "code": "GAP_MEAN",
+          "pass": false,
+          "detail": "对应平均间距 143.260671m ≤ 11m"
+        },
+        {
+          "code": "NEAREST_MEAN",
+          "pass": false,
+          "detail": "双向最近平均 87.897213m ≤ 10m"
+        },
+        {
+          "code": "BEARING",
+          "pass": false,
+          "detail": "走向夹角 87.545968° ≤ 24°"
+        },
+        {
+          "code": "LENGTH_RATIO",
+          "pass": false,
+          "detail": "长度比 0.26978 ≥ 0.6"
+        },
+        {
+          "code": "ELEVATION",
+          "pass": true,
+          "detail": "接触标高差 0m（shared-node；代表标高差 0m）≤ 1m"
+        },
+        {
+          "code": "CLASS",
+          "pass": false,
+          "detail": "等级 collector(次干路) vs arterial(主干路)"
+        },
+        {
+          "code": "CONNECTOR_ROLE",
+          "pass": true,
+          "detail": "匝道/连接道不并入主线示意中心线"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "G-CROSS",
+        "SPLIT-W-S"
+      ],
+      "outcome": "TOPOLOGICAL_JUNCTION",
+      "verdict": "几何相近但存在转接点/共享节点：按拓扑合流保留交汇关系，不做中心线合并",
+      "metrics": {
+        "orientation": "same",
+        "minGap": 0,
+        "maxCorrespondGap": 272.976189,
+        "meanCorrespondGap": 143.260671,
+        "meanNearestGap": 87.897213,
+        "maxNearestGap": 262.689818,
+        "lengthA": 520,
+        "lengthB": 140.285786,
+        "lengthRatio": 0.26978,
+        "bearingDiffDeg": 87.545968
+      },
+      "elevGap": 0,
+      "elevContact": "shared-node",
+      "blocked": [
+        "GAP_MAX",
+        "GAP_MEAN",
+        "NEAREST_MEAN",
+        "BEARING",
+        "LENGTH_RATIO",
+        "CLASS"
+      ],
+      "sharedNodes": [
+        "J-CX-S"
+      ],
+      "transferLinks": [],
+      "gates": [
+        {
+          "code": "GAP_MAX",
+          "pass": false,
+          "detail": "对应最大间距 272.976189m ≤ 13m"
+        },
+        {
+          "code": "GAP_MEAN",
+          "pass": false,
+          "detail": "对应平均间距 143.260671m ≤ 11m"
+        },
+        {
+          "code": "NEAREST_MEAN",
+          "pass": false,
+          "detail": "双向最近平均 87.897213m ≤ 10m"
+        },
+        {
+          "code": "BEARING",
+          "pass": false,
+          "detail": "走向夹角 87.545968° ≤ 24°"
+        },
+        {
+          "code": "LENGTH_RATIO",
+          "pass": false,
+          "detail": "长度比 0.26978 ≥ 0.6"
+        },
+        {
+          "code": "ELEVATION",
+          "pass": true,
+          "detail": "接触标高差 0m（shared-node；代表标高差 0m）≤ 1m"
+        },
+        {
+          "code": "CLASS",
+          "pass": false,
+          "detail": "等级 collector(次干路) vs arterial(主干路)"
+        },
+        {
+          "code": "CONNECTOR_ROLE",
+          "pass": true,
+          "detail": "匝道/连接道不并入主线示意中心线"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "G-CROSS",
+        "R-ALT"
+      ],
+      "outcome": "PROJECTION_OVERLAP_SEPARATE",
+      "verdict": "二维投影重合但无转接点：按标高/等级裁决分离，各自独立成图",
+      "metrics": {
+        "orientation": "same",
+        "minGap": 10,
+        "maxCorrespondGap": 254.996157,
+        "meanCorrespondGap": 146.762523,
+        "meanNearestGap": 89.667399,
+        "maxNearestGap": 247.588368,
+        "lengthA": 520,
+        "lengthB": 186.435995,
+        "lengthRatio": 0.358531,
+        "bearingDiffDeg": 0
+      },
+      "elevGap": 4.5,
+      "elevContact": "representative",
+      "blocked": [
+        "GAP_MAX",
+        "GAP_MEAN",
+        "NEAREST_MEAN",
+        "LENGTH_RATIO",
+        "ELEVATION",
+        "CLASS",
+        "CONNECTOR_ROLE"
+      ],
+      "sharedNodes": [],
+      "transferLinks": [],
+      "gates": [
+        {
+          "code": "GAP_MAX",
+          "pass": false,
+          "detail": "对应最大间距 254.996157m ≤ 13m"
+        },
+        {
+          "code": "GAP_MEAN",
+          "pass": false,
+          "detail": "对应平均间距 146.762523m ≤ 11m"
+        },
+        {
+          "code": "NEAREST_MEAN",
+          "pass": false,
+          "detail": "双向最近平均 89.667399m ≤ 10m"
+        },
+        {
+          "code": "BEARING",
+          "pass": true,
+          "detail": "走向夹角 0° ≤ 24°"
+        },
+        {
+          "code": "LENGTH_RATIO",
+          "pass": false,
+          "detail": "长度比 0.358531 ≥ 0.6"
+        },
+        {
+          "code": "ELEVATION",
+          "pass": false,
+          "detail": "接触标高差 4.5m（representative；代表标高差 4.5m）≤ 1m"
+        },
+        {
+          "code": "CLASS",
+          "pass": false,
+          "detail": "等级 collector(次干路) vs ramp(匝道)"
+        },
+        {
+          "code": "CONNECTOR_ROLE",
+          "pass": false,
+          "detail": "匝道/连接道不并入主线示意中心线"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "SPLIT-W-N",
+        "SPLIT-W-S"
+      ],
+      "outcome": "MERGE_CENTERLINE",
+      "verdict": "几何与拓扑一致：合并为示意中心线，保留路口与出入口",
+      "metrics": {
+        "orientation": "same",
+        "minGap": 0,
+        "maxCorrespondGap": 12,
+        "meanCorrespondGap": 9.274362,
+        "meanNearestGap": 9.262374,
+        "maxNearestGap": 12,
+        "lengthA": 140.285786,
+        "lengthB": 140.285786,
+        "lengthRatio": 1,
+        "bearingDiffDeg": 4.908063
+      },
+      "elevGap": 0,
+      "elevContact": "shared-node",
+      "blocked": [],
+      "sharedNodes": [
+        "J-BH-G"
+      ],
+      "transferLinks": [],
+      "gates": [
+        {
+          "code": "GAP_MAX",
+          "pass": true,
+          "detail": "对应最大间距 12m ≤ 13m"
+        },
+        {
+          "code": "GAP_MEAN",
+          "pass": true,
+          "detail": "对应平均间距 9.274362m ≤ 11m"
+        },
+        {
+          "code": "NEAREST_MEAN",
+          "pass": true,
+          "detail": "双向最近平均 9.262374m ≤ 10m"
+        },
+        {
+          "code": "BEARING",
+          "pass": true,
+          "detail": "走向夹角 4.908063° ≤ 24°"
+        },
+        {
+          "code": "LENGTH_RATIO",
+          "pass": true,
+          "detail": "长度比 1 ≥ 0.6"
+        },
+        {
+          "code": "ELEVATION",
+          "pass": true,
+          "detail": "接触标高差 0m（shared-node；代表标高差 0m）≤ 1m"
+        },
+        {
+          "code": "CLASS",
+          "pass": true,
+          "detail": "等级 arterial(主干路) vs arterial(主干路)"
+        },
+        {
+          "code": "CONNECTOR_ROLE",
+          "pass": true,
+          "detail": "匝道/连接道不并入主线示意中心线"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "SPLIT-W-N",
+        "R-ALT"
+      ],
+      "outcome": "TOPOLOGICAL_JUNCTION",
+      "verdict": "几何相近但存在转接点/共享节点：按拓扑合流保留交汇关系，不做中心线合并",
+      "metrics": {
+        "orientation": "reversed",
+        "minGap": 0,
+        "maxCorrespondGap": 90.003555,
+        "meanCorrespondGap": 52.361597,
+        "meanNearestGap": 12.645254,
+        "maxNearestGap": 50.269673,
+        "lengthA": 140.285786,
+        "lengthB": 186.435995,
+        "lengthRatio": 0.752461,
+        "bearingDiffDeg": 87.545968
+      },
+      "elevGap": 0,
+      "elevContact": "shared-node",
+      "blocked": [
+        "GAP_MAX",
+        "GAP_MEAN",
+        "NEAREST_MEAN",
+        "BEARING",
+        "CLASS",
+        "CONNECTOR_ROLE"
+      ],
+      "sharedNodes": [
+        "J-ALT-N"
+      ],
+      "transferLinks": [],
+      "gates": [
+        {
+          "code": "GAP_MAX",
+          "pass": false,
+          "detail": "对应最大间距 90.003555m ≤ 13m"
+        },
+        {
+          "code": "GAP_MEAN",
+          "pass": false,
+          "detail": "对应平均间距 52.361597m ≤ 11m"
+        },
+        {
+          "code": "NEAREST_MEAN",
+          "pass": false,
+          "detail": "双向最近平均 12.645254m ≤ 10m"
+        },
+        {
+          "code": "BEARING",
+          "pass": false,
+          "detail": "走向夹角 87.545968° ≤ 24°"
+        },
+        {
+          "code": "LENGTH_RATIO",
+          "pass": true,
+          "detail": "长度比 0.752461 ≥ 0.6"
+        },
+        {
+          "code": "ELEVATION",
+          "pass": true,
+          "detail": "接触标高差 0m（shared-node；代表标高差 4.5m）≤ 1m"
+        },
+        {
+          "code": "CLASS",
+          "pass": false,
+          "detail": "等级 arterial(主干路) vs ramp(匝道)"
+        },
+        {
+          "code": "CONNECTOR_ROLE",
+          "pass": false,
+          "detail": "匝道/连接道不并入主线示意中心线"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "SPLIT-W-S",
+        "R-ALT"
+      ],
+      "outcome": "TOPOLOGICAL_JUNCTION",
+      "verdict": "几何相近但存在转接点/共享节点：按拓扑合流保留交汇关系，不做中心线合并",
+      "metrics": {
+        "orientation": "same",
+        "minGap": 0,
+        "maxCorrespondGap": 90.003555,
+        "meanCorrespondGap": 52.361597,
+        "meanNearestGap": 12.645254,
+        "maxNearestGap": 50.269673,
+        "lengthA": 140.285786,
+        "lengthB": 186.435995,
+        "lengthRatio": 0.752461,
+        "bearingDiffDeg": 87.545968
+      },
+      "elevGap": 0,
+      "elevContact": "shared-node",
+      "blocked": [
+        "GAP_MAX",
+        "GAP_MEAN",
+        "NEAREST_MEAN",
+        "BEARING",
+        "CLASS",
+        "CONNECTOR_ROLE"
+      ],
+      "sharedNodes": [
+        "J-ALT-S"
+      ],
+      "transferLinks": [],
+      "gates": [
+        {
+          "code": "GAP_MAX",
+          "pass": false,
+          "detail": "对应最大间距 90.003555m ≤ 13m"
+        },
+        {
+          "code": "GAP_MEAN",
+          "pass": false,
+          "detail": "对应平均间距 52.361597m ≤ 11m"
+        },
+        {
+          "code": "NEAREST_MEAN",
+          "pass": false,
+          "detail": "双向最近平均 12.645254m ≤ 10m"
+        },
+        {
+          "code": "BEARING",
+          "pass": false,
+          "detail": "走向夹角 87.545968° ≤ 24°"
+        },
+        {
+          "code": "LENGTH_RATIO",
+          "pass": true,
+          "detail": "长度比 0.752461 ≥ 0.6"
+        },
+        {
+          "code": "ELEVATION",
+          "pass": true,
+          "detail": "接触标高差 0m（shared-node；代表标高差 4.5m）≤ 1m"
+        },
+        {
+          "code": "CLASS",
+          "pass": false,
+          "detail": "等级 arterial(主干路) vs ramp(匝道)"
+        },
+        {
+          "code": "CONNECTOR_ROLE",
+          "pass": false,
+          "detail": "匝道/连接道不并入主线示意中心线"
+        }
+      ]
+    }
+  ],
+  "pipeline": {
+    "altRampAdded": true,
+    "merged": true
+  },
+  "exportedAt": "2026-12-07T00:20:44.841Z",
+  "verification": {
+    "passengerOk": true,
+    "maintenanceOk": true,
+    "exitMarkerCount": 6,
+    "reopenSelectionRestored": true,
+    "schema": "road-merge-project/1"
+  }
+}

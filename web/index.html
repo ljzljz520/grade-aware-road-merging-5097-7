@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>道路并线制图台 · 双线桥接匝道样例</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div class="brand">
+        <span class="brand-mark">⌗</span>
+        <div>
+          <strong>道路并线制图台</strong>
+          <small id="project-title">双线桥接匝道 · 道路并线样例工程</small>
+        </div>
+      </div>
+      <nav class="mode-tabs" aria-label="地图视图">
+        <button type="button" data-mode="cartography" class="active">制图画布 · 合成</button>
+        <button type="button" data-mode="bus">公交换乘图</button>
+        <button type="button" data-mode="maintenance">道路养护图</button>
+      </nav>
+      <div class="top-actions">
+        <button type="button" id="btn-save-project" class="btn">保存工程文件</button>
+        <button type="button" id="btn-load-project" class="btn">载入工程文件</button>
+        <input type="file" id="project-file-input" accept=".json,application/json" hidden />
+      </div>
+    </header>
+
+    <div id="workspace">
+      <aside id="toolbar">
+        <div class="tool-group">
+          <h4>观察位置</h4>
+          <div class="btn-grid">
+            <button type="button" data-bookmark="full">全图</button>
+            <button type="button" data-bookmark="overlap">重叠投影</button>
+            <button type="button" data-bookmark="ramp-separation">匝道分离</button>
+            <button type="button" data-bookmark="bridgehead-split">桥头岔开</button>
+            <button type="button" data-bookmark="alt-ramp">异标高匝道</button>
+            <button type="button" data-bookmark="bus-stair">公交跨层楼梯</button>
+          </div>
+        </div>
+        <div class="tool-group">
+          <h4>画布</h4>
+          <div class="btn-row">
+            <button type="button" id="btn-zoom-in" title="放大">＋</button>
+            <button type="button" id="btn-zoom-out" title="缩小">－</button>
+            <button type="button" id="btn-fit">适应全图</button>
+            <button type="button" id="btn-tilt" aria-pressed="false">俯视/斜视标高</button>
+          </div>
+          <label class="check"><input type="checkbox" id="layer-markers" checked /> 出口保留标记</label>
+          <label class="check"><input type="checkbox" id="layer-centerlines" checked /> 并线示意中心线</label>
+          <label class="check"><input type="checkbox" id="layer-piers" checked /> 桥墩/桥跨</label>
+          <label class="check"><input type="checkbox" id="layer-transfers" checked /> 跨层转接链</label>
+        </div>
+        <div class="tool-group">
+          <h4>并线作业</h4>
+          <button type="button" class="btn primary" id="btn-adjudicate">① 裁决近距道路对</button>
+          <button type="button" class="btn primary" id="btn-merge">② 合并近距成对道路</button>
+          <button type="button" class="btn warn" id="btn-add-alt">③ 添加异标高匝道 R-ALT</button>
+          <button type="button" class="btn" id="btn-refetch-markers">重新取出口保留标记</button>
+          <button type="button" class="btn ghost" id="btn-reset">重置为开场样例</button>
+        </div>
+        <div class="tool-group">
+          <h4>引导走查</h4>
+          <button type="button" class="btn success" id="btn-walkthrough">▶ 运行完整走查（16 拍）</button>
+          <p class="hint">按需求叙事自动操作画布并逐项核对；结果显示在右侧“走查核对”。</p>
+        </div>
+      </aside>
+
+      <main id="canvas-wrap">
+        <canvas id="canvas"></canvas>
+        <div id="pick-pop" class="pick-pop hidden"></div>
+        <div id="toast" class="toast hidden"></div>
+        <div id="canvas-hint" class="canvas-hint">滚轮缩放 · 拖拽平移 · 点击重叠线段选择道路</div>
+      </main>
+
+      <aside id="panel">
+        <section class="panel-section" id="sec-selection">
+          <h3>所选记录 <span id="sel-badge" class="badge">未选择</span></h3>
+          <div id="selection-body" class="panel-body">
+            <p class="muted">在画布上点击道路（重叠处会弹出候选栈），或在下方出口标记/养护资产列表中定位。</p>
+          </div>
+        </section>
+        <section class="panel-section" id="sec-markers">
+          <h3>出口保留标记 <span id="marker-count" class="badge">0</span></h3>
+          <div id="marker-list" class="panel-body list"></div>
+        </section>
+        <section class="panel-section" id="sec-decision">
+          <h3>裁决与并线记录</h3>
+          <div id="decision-body" class="panel-body">
+            <p class="muted">点击“① 裁决近距道路对”查看按高度、等级、转接点的裁决矩阵。</p>
+          </div>
+        </section>
+        <section class="panel-section" id="sec-walk">
+          <h3>走查核对</h3>
+          <div id="walk-body" class="panel-body">
+            <p class="muted">尚未运行。</p>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <footer id="statusbar">
+      <span id="status-mode">制图画布 · 合成</span>
+      <span id="status-zoom">缩放 —</span>
+      <span id="status-cursor">坐标 —</span>
+      <span id="status-project">工程 —</span>
+      <span class="spacer"></span>
+      <span id="status-restore" class="restore-note"></span>
+    </footer>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
